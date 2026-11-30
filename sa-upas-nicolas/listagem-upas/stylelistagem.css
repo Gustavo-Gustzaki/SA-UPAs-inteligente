@@ -11,6 +11,10 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-padding-bottom: 7rem;
+}
+
 body {
     margin: 0;
     background-color: var(--fundo);
@@ -37,11 +41,6 @@ button {
 button:disabled {
     color: #526078;
     cursor: default;
-}
-
-:focus-visible {
-    outline: 3px solid #a66300;
-    outline-offset: 2px;
 }
 
 .limite {
@@ -132,7 +131,8 @@ main {
     text-transform: uppercase;
 }
 
-.título h1 {
+.título h1,
+.título h2 {
     color: white;
     font-family: Arial, sans-serif;
     font-size: 40px;
@@ -183,26 +183,16 @@ main {
     color: var(--texto);
     background-color: white;
     border: 1px solid #8898ac;
-    border-radius: 4px;
+    border-radius: 12px;
     cursor: pointer;
 }
 
 .unidades-disponiveis {
     background-color: white;
     border: 1px solid var(--borda);
-    border-radius: 4px;
+    border-radius: 16px;
     margin-bottom: 30px;
     overflow: hidden;
-}
-
-.unidades-disponiveis h2,
-.upas-salvas h2 {
-    background-color: #e5eefb;
-    color: var(--azul-escuro);
-    font-size: 18px;
-    margin: 0;
-    padding: 15px 20px;
-    border-bottom: 1px solid var(--borda);
 }
 
 #lista-disponiveis {
@@ -258,11 +248,12 @@ main {
     min-width: 0;
     background-color: white;
     border: 1px solid var(--borda);
-    border-radius: 4px;
+    border-radius: 16px;
     overflow: hidden;
 }
 
-.upa-selecionada h2 {
+.upa-selecionada h2,
+.upa-selecionada h3 {
     background-color: var(--azul);
     color: white;
     font-size: 18px;
@@ -279,7 +270,7 @@ main {
     width: 100%;
     height: 250px;
     object-fit: cover;
-    border-radius: 3px;
+    border-radius: 12px;
 }
 
 .upa-selecionada p {
@@ -314,8 +305,20 @@ main {
     min-width: 0;
     background-color: white;
     border: 1px solid var(--borda);
-    border-radius: 4px;
+    border-radius: 16px;
     overflow: hidden;
+}
+
+.upas-salvas h2,
+.upas-salvas h3,
+.unidades-disponiveis h2,
+.unidades-disponiveis h3 {
+    background-color: #e5eefb;
+    color: var(--azul-escuro);
+    font-size: 18px;
+    margin: 0;
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--borda);
 }
 
 #lista-upas {
@@ -354,7 +357,7 @@ main {
     text-align: left;
     font-weight: bold;
     font-size: 16px;
-    border-radius: 4px;
+    border-radius: 8px;
     cursor: pointer;
 }
 
@@ -495,6 +498,11 @@ main {
     font-weight: bold;
 }
 
+:focus-visible {
+    outline: 3px solid #a66300;
+    outline-offset: 2px;
+}
+
 .pular-conteudo {
     position: fixed;
     top: -100px;
@@ -503,6 +511,7 @@ main {
     background-color: var(--azul);
     color: white;
     font-weight: bold;
+    border-radius: 6px;
     z-index: 100;
 }
 
@@ -516,16 +525,14 @@ main {
 }
 
 @media (max-width: 768px) {
-    main {
-        margin: 20px auto;
-    }
 
     .título {
         padding: 20px;
         gap: 15px;
     }
 
-    .título h1 {
+    .título h1,
+    .título h2 {
         font-size: 26px;
     }
 
@@ -540,6 +547,10 @@ main {
     .logo-upa img {
         width: 75px;
         height: 75px;
+    }
+
+    main {
+        margin: 20px auto;
     }
 
     .container-upas {
@@ -563,6 +574,7 @@ main {
 }
 
 @media (max-width: 400px) {
+
     .título {
         flex-direction: column;
         align-items: flex-start;
@@ -571,34 +583,4 @@ main {
     .logo-upa {
         align-self: flex-end;
     }
-}
-
-.pesquisa select {
-    border-radius: 10px;
-}
-
-.unidades-disponiveis,
-.upa-selecionada,
-.upas-salvas {
-    border-radius: 16px;
-    overflow: hidden;
-}
-
-.upa-selecionada img {
-    border-radius: 10px;
-}
-
-.visualizar-upa {
-    border-radius: 8px;
-}
-
-.selecionar-upa.selecionada,
-.visualizar-upa.selecionada {
-    border-left: none;
-    border-radius: 8px;
-    background-color: #e5eefb;
-}
-
-.menu {
-    border-radius: 0 16px 16px 0;
 }

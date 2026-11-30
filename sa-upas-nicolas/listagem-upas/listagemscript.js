@@ -1,14 +1,13 @@
-
 const cidade = document.getElementById("cidade");
 const unidadesDisponiveis = document.getElementById("unidades-disponiveis");
 const listaDisponiveis = document.getElementById("lista-disponiveis");
+const listaUpas = document.getElementById("lista-upas");
 
 const nomeUpa = document.getElementById("nome-upa");
 const imagemUpa = document.getElementById("imagem-upa");
 const informacaoUpa = document.getElementById("informacao-upa");
-
 const adicionarUpa = document.getElementById("adicionar-upa");
-const listaUpas = document.getElementById("lista-upas");
+const detalhesUpa = document.getElementById("detalhes-upa");
 const mensagem = document.getElementById("mensagem");
 
 const abrirMenu = document.getElementById("abrir-menu");
@@ -16,103 +15,95 @@ const menu = document.getElementById("menu");
 
 const upas = [
     {
+        id: 1,
         nome: "PA Norte",
         cidade: "joinville",
-        bairro: "Costa e Silva",
-        endereco: "Rua Guilherme, 640",
-        funcionamento: "24 horas",
-        imagem: "imagens/pa-norte.jpg"
+        imagem: "imagens/pa-norte.jpg",
+        descricao: "Pronto Atendimento localizado na região Norte de Joinville."
     },
     {
+        id: 2,
         nome: "UPA Leste",
         cidade: "joinville",
-        bairro: "Aventureiro",
-        endereco: "Rua Mafalda Laurindo, 262",
-        funcionamento: "24 horas",
-        imagem: "imagens/upa-leste.jpg"
+        imagem: "imagens/upa-leste.jpg",
+        descricao: "Unidade de Pronto Atendimento localizada na região Leste de Joinville."
     },
     {
+        id: 3,
         nome: "UPA Sul",
         cidade: "joinville",
-        bairro: "João Costa",
-        endereco: "Rua Monsenhor Gercino, s/n",
-        funcionamento: "24 horas",
-        imagem: "imagens/upa-sul.jpg"
+        imagem: "imagens/upa-sul.jpg",
+        descricao: "Unidade de Pronto Atendimento localizada na região Sul de Joinville."
     }
 ];
 
 let upaSelecionada = null;
-let upasSalvas = [];
 
-try {
-    const dados = JSON.parse(
-        localStorage.getItem("upasSalvasJoinville")
-    ) || [];
+let upasSalvas = JSON.parse(localStorage.getItem("upasSalvas")) || [];
 
-    upasSalvas = upas.filter(function (upa) {
-        return dados.some(function (salva) {
-            return salva.nome === upa.nome;
-        });
-    });
+function salvarDados() {
 
-} catch {
-    upasSalvas = [];
+    localStorage.setItem("upasSalvas", JSON.stringify(upasSalvas));
+
 }
 
-function mostrarUnidades() {
+function mostrarDisponiveis() {
 
     listaDisponiveis.innerHTML = "";
 
-    upaSelecionada = null;
-
-    nomeUpa.textContent = "UPA selecionada";
-    informacaoUpa.textContent = "Selecione uma unidade para visualizar suas informações.";
-    imagemUpa.src = "imagens/upa.jpg";
-    imagemUpa.alt = "Imagem ilustrativa de uma unidade de pronto atendimento";
-
-    mensagem.textContent = "";
-
-    atualizarBotao();
-    destacarSelecionada();
-
     if (cidade.value === "") {
+
         unidadesDisponiveis.hidden = true;
+
         return;
     }
 
     unidadesDisponiveis.hidden = false;
 
-    const resultado = upas.filter(function (upa) {
+    const unidades = upas.filter(function (upa) {
+
         return upa.cidade === cidade.value;
+
     });
 
-    resultado.forEach(function (upa) {
+    unidades.forEach(function (upa) {
 
         const item = document.createElement("li");
         const botao = document.createElement("button");
-        const detalhes = document.createElement("span");
+        const descricao = document.createElement("span");
 
         botao.type = "button";
-        botao.className = "selecionar-upa";
+
+        botao.classList.add("selecionar-upa");
+
         botao.textContent = upa.nome;
-        botao.dataset.upa = upa.nome;
+
+        descricao.textContent = "Joinville - SC";
+
+        botao.appendChild(descricao);
 
         botao.setAttribute("aria-pressed", "false");
-        botao.setAttribute("aria-controls", "detalhes-upa");
-        botao.setAttribute("aria-label", "Visualizar " + upa.nome);
 
-        detalhes.textContent = upa.bairro + " | Atendimento 24 horas";
+        if (upaSelecionada && upaSelecionada.id === upa.id) {
 
-        botao.appendChild(detalhes);
+            botao.classList.add("selecionada");
+
+            botao.setAttribute("aria-pressed", "true");
+
+        }
 
         botao.addEventListener("click", function () {
+
             selecionarUpa(upa);
+
         });
 
         item.appendChild(botao);
+
         listaDisponiveis.appendChild(item);
 
     });
+
 }
 
 function selecionarUpa(upa) {
@@ -120,115 +111,40 @@ function selecionarUpa(upa) {
     upaSelecionada = upa;
 
     nomeUpa.textContent = upa.nome;
+
     imagemUpa.src = upa.imagem;
-    imagemUpa.alt = "Fachada da unidade " + upa.nome;
 
-    informacaoUpa.innerHTML = `
-        <strong>Bairro:</strong> ${upa.bairro}<br>
-        <strong>Endereço:</strong> ${upa.endereco}<br>
-        <strong>Cidade:</strong> Joinville - SC<br>
-        <strong>Funcionamento:</strong> ${upa.funcionamento}
-    `;
+    imagemUpa.alt = "Imagem da unidade " + upa.nome;
 
-    mensagem.textContent = "Exibindo informações de " + upa.nome + ".";
+    informacaoUpa.textContent = upa.descricao;
 
-    atualizarBotao();
-    destacarSelecionada();
-}
+    const jaSalva = upasSalvas.includes(upa.id);
 
-function destacarSelecionada() {
+    adicionarUpa.disabled = jaSalva;
 
-    const botoes = document.querySelectorAll("[data-upa]");
+    if (jaSalva) {
 
-    botoes.forEach(function (botao) {
+        adicionarUpa.textContent = "UPA já adicionada";
 
-        const selecionado = upaSelecionada !== null &&
-            botao.dataset.upa === upaSelecionada.nome;
-
-        botao.classList.toggle("selecionada", selecionado);
-
-        botao.setAttribute("aria-pressed", String(selecionado));
-
-    });
-}
-
-function atualizarBotao() {
-
-    if (upaSelecionada === null) {
-        adicionarUpa.disabled = true;
-        adicionarUpa.textContent = "Adicionar UPA";
-        return;
-    }
-
-    const existe = upasSalvas.some(function (upa) {
-        return upa.nome === upaSelecionada.nome;
-    });
-
-    adicionarUpa.disabled = existe;
-
-    if (existe) {
-        adicionarUpa.textContent = "UPA adicionada";
     } else {
+
         adicionarUpa.textContent = "Adicionar UPA";
-    }
-}
 
-function salvarUpas() {
-
-    try {
-
-        localStorage.setItem(
-            "upasSalvasJoinville",
-            JSON.stringify(upasSalvas)
-        );
-
-        return true;
-
-    } catch {
-        return false;
-    }
-}
-
-function adicionarUnidade() {
-
-    if (upaSelecionada === null) {
-        return;
     }
 
-    const existe = upasSalvas.some(function (upa) {
-        return upa.nome === upaSelecionada.nome;
-    });
+    mensagem.textContent = "";
 
-    if (existe) {
-        return;
-    }
-
-    upasSalvas.push(upaSelecionada);
+    mostrarDisponiveis();
 
     mostrarSalvas();
-    atualizarBotao();
 
-    if (salvarUpas()) {
-        mensagem.textContent = upaSelecionada.nome + " adicionada com sucesso.";
-    } else {
-        mensagem.textContent = "UPA adicionada, mas não foi possível salvá-la no navegador.";
-    }
-}
+    detalhesUpa.focus({ preventScroll: true });
 
-function removerUpa(indice) {
+    detalhesUpa.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
 
-    const nome = upasSalvas[indice].nome;
-
-    upasSalvas.splice(indice, 1);
-
-    mostrarSalvas();
-    atualizarBotao();
-
-    if (salvarUpas()) {
-        mensagem.textContent = nome + " removida da lista.";
-    } else {
-        mensagem.textContent = "Não foi possível atualizar o armazenamento.";
-    }
 }
 
 function mostrarSalvas() {
@@ -239,71 +155,147 @@ function mostrarSalvas() {
 
         const item = document.createElement("li");
 
-        item.textContent = "Nenhuma unidade salva.";
+        item.textContent = "Nenhuma UPA adicionada.";
 
         listaUpas.appendChild(item);
 
         return;
     }
 
-    upasSalvas.forEach(function (upa, indice) {
+    upasSalvas.forEach(function (id) {
+
+        const upa = upas.find(function (unidade) {
+
+            return unidade.id === id;
+
+        });
+
+        if (!upa) {
+
+            return;
+
+        }
 
         const item = document.createElement("li");
-        const nome = document.createElement("button");
-        const botao = document.createElement("button");
+        const visualizar = document.createElement("button");
+        const remover = document.createElement("button");
 
-        nome.type = "button";
-        nome.className = "visualizar-upa";
-        nome.textContent = upa.nome;
-        nome.dataset.upa = upa.nome;
+        visualizar.type = "button";
 
-        nome.setAttribute("aria-label", "Visualizar informações de " + upa.nome);
-        nome.setAttribute("aria-controls", "detalhes-upa");
-        nome.setAttribute("aria-pressed", "false");
+        visualizar.classList.add("visualizar-upa");
 
-        nome.addEventListener("click", function () {
+        visualizar.textContent = upa.nome;
+
+        visualizar.setAttribute("aria-label", "Visualizar " + upa.nome);
+
+        if (upaSelecionada && upaSelecionada.id === upa.id) {
+
+            visualizar.classList.add("selecionada");
+
+        }
+
+        visualizar.addEventListener("click", function () {
 
             selecionarUpa(upa);
 
-            document.getElementById("detalhes-upa").focus();
+        });
 
-            document.getElementById("detalhes-upa").scrollIntoView({
-                block: "nearest"
-            });
+        remover.type = "button";
+
+        remover.classList.add("remover-upa");
+
+        remover.textContent = "Remover";
+
+        remover.setAttribute("aria-label", "Remover " + upa.nome);
+
+        remover.addEventListener("click", function () {
+
+            removerUpa(upa.id);
 
         });
 
-        botao.type = "button";
-        botao.className = "remover-upa";
-        botao.textContent = "Remover";
+        item.appendChild(visualizar);
 
-        botao.setAttribute("aria-label", "Remover " + upa.nome);
-
-        botao.addEventListener("click", function () {
-
-            removerUpa(indice);
-
-            document.getElementById("titulo-salvas").focus();
-
-        });
-
-        item.appendChild(nome);
-        item.appendChild(botao);
+        item.appendChild(remover);
 
         listaUpas.appendChild(item);
 
     });
 
-    destacarSelecionada();
 }
 
-cidade.addEventListener("change", mostrarUnidades);
+function adicionarUnidade() {
+
+    if (!upaSelecionada) {
+
+        return;
+
+    }
+
+    if (upasSalvas.includes(upaSelecionada.id)) {
+
+        mensagem.textContent = "Esta UPA já está adicionada.";
+
+        return;
+
+    }
+
+    upasSalvas.push(upaSelecionada.id);
+
+    salvarDados();
+
+    mostrarSalvas();
+
+    adicionarUpa.disabled = true;
+
+    adicionarUpa.textContent = "UPA já adicionada";
+
+    mensagem.textContent = upaSelecionada.nome + " adicionada com sucesso.";
+
+    document.getElementById("titulo-salvas").focus();
+
+}
+
+function removerUpa(id) {
+
+    const upa = upas.find(function (unidade) {
+
+        return unidade.id === id;
+
+    });
+
+    upasSalvas = upasSalvas.filter(function (upaId) {
+
+        return upaId !== id;
+
+    });
+
+    salvarDados();
+
+    mostrarSalvas();
+
+    if (upaSelecionada && upaSelecionada.id === id) {
+
+        adicionarUpa.disabled = false;
+
+        adicionarUpa.textContent = "Adicionar UPA";
+
+    }
+
+    mensagem.textContent = upa.nome + " removida com sucesso.";
+
+    document.getElementById("titulo-salvas").focus();
+
+}
+
+cidade.addEventListener("change", mostrarDisponiveis);
 
 adicionarUpa.addEventListener("click", adicionarUnidade);
 
 abrirMenu.addEventListener("click", function () {
 
     menu.showModal();
+
     abrirMenu.setAttribute("aria-expanded", "true");
 
 });
@@ -311,10 +303,11 @@ abrirMenu.addEventListener("click", function () {
 menu.addEventListener("close", function () {
 
     abrirMenu.setAttribute("aria-expanded", "false");
+
     abrirMenu.focus();
 
 });
 
-mostrarUnidades();
+mostrarDisponiveis();
+
 mostrarSalvas();
-atualizarBotao();
