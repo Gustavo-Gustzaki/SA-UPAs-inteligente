@@ -18,22 +18,34 @@ const upas = [
         id: 1,
         nome: "PA Norte",
         cidade: "joinville",
-        imagem: "imagens/pa-norte.jpg",
-        descricao: "Pronto Atendimento localizado na região Norte de Joinville."
+        bairro: "Costa e Silva",
+        endereco: "Rua Guilherme, 640",
+        funcionamento: "24 horas",
+        telefone: "(47) 3419-9150",
+        atendimento: "Urgência e emergência",
+        imagem: "imagens/pa-norte.jpg"
     },
     {
         id: 2,
         nome: "UPA Leste",
         cidade: "joinville",
-        imagem: "imagens/upa-leste.jpg",
-        descricao: "Unidade de Pronto Atendimento localizada na região Leste de Joinville."
+        bairro: "Aventureiro",
+        endereco: "Rua Mafalda Laurindo, 262",
+        funcionamento: "24 horas",
+        telefone: "(47) 3435-4221",
+        atendimento: "Urgência e emergência",
+        imagem: "imagens/upa-leste.jpg"
     },
     {
         id: 3,
         nome: "UPA Sul",
         cidade: "joinville",
-        imagem: "imagens/upa-sul.jpg",
-        descricao: "Unidade de Pronto Atendimento localizada na região Sul de Joinville."
+        bairro: "João Costa",
+        endereco: "Rua Monsenhor Gercino, s/n",
+        funcionamento: "24 horas",
+        telefone: "(47) 3466-0055",
+        atendimento: "Urgência e emergência",
+        imagem: "imagens/upa-sul.jpg"
     }
 ];
 
@@ -56,6 +68,7 @@ function mostrarDisponiveis() {
         unidadesDisponiveis.hidden = true;
 
         return;
+
     }
 
     unidadesDisponiveis.hidden = false;
@@ -78,7 +91,7 @@ function mostrarDisponiveis() {
 
         botao.textContent = upa.nome;
 
-        descricao.textContent = "Joinville - SC";
+        descricao.textContent = upa.bairro + " — " + upa.funcionamento;
 
         botao.appendChild(descricao);
 
@@ -116,7 +129,14 @@ function selecionarUpa(upa) {
 
     imagemUpa.alt = "Imagem da unidade " + upa.nome;
 
-    informacaoUpa.textContent = upa.descricao;
+    informacaoUpa.innerHTML = `
+        <strong>Bairro:</strong> ${upa.bairro}<br>
+        <strong>Endereço:</strong> ${upa.endereco}<br>
+        <strong>Cidade:</strong> Joinville - SC<br>
+        <strong>Funcionamento:</strong> ${upa.funcionamento}<br>
+        <strong>Telefone:</strong> ${upa.telefone}<br>
+        <strong>Atendimento:</strong> ${upa.atendimento}
+    `;
 
     const jaSalva = upasSalvas.includes(upa.id);
 
@@ -160,6 +180,7 @@ function mostrarSalvas() {
         listaUpas.appendChild(item);
 
         return;
+
     }
 
     upasSalvas.forEach(function (id) {
