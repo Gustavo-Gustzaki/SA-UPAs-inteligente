@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="notificacoes.css">
+    <script src="notificacoes.js" defer></script>
 </head>
 <body class="login">
     <header class="cabecalho">
@@ -15,7 +17,8 @@
             </a>
 
             <div class="acoes">
-                <button class="botao-icone" type="button" aria-label="Notificações" disabled>
+                <button class="botao-icone" type="button" aria-label="Notificações"
+                        data-notificacoes aria-haspopup="dialog" aria-controls="painel-notificacoes">
                     <span aria-hidden="true">🔔︎</span>
                 </button>
                 <button class="botao-icone" type="button" aria-label="Perfil" disabled>
