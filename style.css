@@ -171,7 +171,7 @@ h2 {
     font-size: 1.2rem;
 }
 
-a.servico:hover, button.botao-icone:enabled:hover {
+a.servico:hover, button.servico:enabled:hover, button.botao-icone:enabled:hover {
     background: var(--azul-claro);
 }
 
@@ -187,7 +187,7 @@ a.servico:hover, button.botao-icone:enabled:hover {
 .atalhos {
     width: min(100%, 36rem);
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
 .atalhos a, .atalhos button {
