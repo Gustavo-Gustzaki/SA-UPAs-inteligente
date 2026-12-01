@@ -5,7 +5,7 @@
     padding: 0;
     border: 1px solid var(--borda);
     border-radius: 1rem;
-    background: white;
+    background: var(--superficie);
     color: var(--texto);
     box-shadow: 0 16px 48px rgb(16 45 98 / 22%);
     overflow: auto;
@@ -21,7 +21,7 @@
     justify-content: space-between;
     gap: .75rem;
     padding: 1.25rem;
-    background: linear-gradient(115deg, var(--azul-escuro), var(--azul));
+    background: linear-gradient(115deg, var(--acao-hover), var(--acao));
     color: white;
 }
 
@@ -34,7 +34,7 @@
 
 .notificacoes-topo p {
     margin: .25rem 0 0;
-    color: var(--azul-claro);
+    color: #edf4ff;
     font-size: .875rem;
 }
 
@@ -53,7 +53,7 @@
 }
 
 .notificacoes-topo button:hover {
-    background: white;
+    background: var(--superficie);
 }
 
 .notificacoes-topo button:focus-visible {
@@ -77,7 +77,7 @@
     border: 1px solid var(--borda);
     border-left: 3px solid var(--azul);
     border-radius: .625rem;
-    background: white;
+    background: var(--superficie);
 }
 
 .notificacoes-lista strong {

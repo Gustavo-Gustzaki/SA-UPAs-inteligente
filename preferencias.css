@@ -1,0 +1,28 @@
+.preferencias .saudacao {
+    grid-template-columns: 1fr;
+}
+
+.preferencias .servico {
+    margin-top: .75rem;
+    padding-inline: .75rem;
+    border: 1px solid var(--borda);
+    border-radius: .65rem;
+}
+
+.preferencias .servico:enabled:hover,
+.preferencias [aria-pressed="true"] {
+    background: var(--azul-claro);
+}
+
+.estado-tema {
+    margin-left: auto;
+    font-size: .875rem;
+}
+
+.estado-tema::before {
+    content: "Desativado";
+}
+
+[aria-pressed="true"] .estado-tema::before {
+    content: "Ativado";
+}

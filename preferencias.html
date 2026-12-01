@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preferências | UPAs Inteligente</title>
+    <script src="tema.js"></script>
+    <link rel="stylesheet" href="tema.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="preferencias.css">
+    <link rel="stylesheet" href="notificacoes.css">
+    <script src="notificacoes.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="cabecalho">
+        <div class="limite linha">
+            <a class="marca" href="index.html">
+                <span class="marca-sus">SUS</span>
+                <span>UPAs Inteligente</span>
+            </a>
+
+            <div class="acoes">
+                <button class="botao-icone" type="button" aria-label="Notificações"
+                        data-notificacoes aria-haspopup="dialog" aria-controls="painel-notificacoes">
+                    <span aria-hidden="true">🔔︎</span>
+                </button>
+                <button class="botao-icone" type="button" aria-label="Perfil" disabled>
+                    <span aria-hidden="true">👤︎</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="limite preferencias">
+        <section class="saudacao" aria-labelledby="titulo">
+            <div>
+                <h1 id="titulo">Preferências</h1>
+                <p>Personalize a aparência do portal.</p>
+            </div>
+        </section>
+
+        <section class="servicos" aria-labelledby="aparencia">
+            <h2 id="aparencia">Aparência</h2>
+            <button id="alternar-tema" class="servico" type="button" aria-pressed="false" disabled>
+                <span class="icone" aria-hidden="true">☾</span>
+                <span>Tema escuro</span>
+                <span class="estado-tema" aria-hidden="true"></span>
+            </button>
+            <noscript>Ative o JavaScript para mudar o tema.</noscript>
+        </section>
+    </main>
+
+    <nav class="navegacao" aria-label="Navegação principal">
+        <div class="limite atalhos">
+            <a href="index.html">
+                <span class="simbolo" aria-hidden="true">⌂</span> Início
+            </a>
+            <a href="sa-upas-nicolas/listagem-upas/triagem-alertas/triagem.html">
+                <span class="simbolo" aria-hidden="true">⚠︎</span>
+                Alertas
+            </a>
+            <button class="localizacao" type="button" disabled>
+                <span class="simbolo" aria-hidden="true">📍︎</span> Localizar
+            </button>
+            <a href="sa-upas-nicolas/listagem-upas/listagem.html">
+                <span class="simbolo" aria-hidden="true">✚</span> UPAs
+            </a>
+            <button id="abrir-menu" type="button" aria-haspopup="dialog" aria-controls="menu">
+                <span class="simbolo" aria-hidden="true">☰</span> Menu
+            </button>
+        </div>
+    </nav>
+
+    <dialog id="menu" class="menu" aria-labelledby="titulo-menu">
+        <div class="linha">
+            <h2 id="titulo-menu">SUS</h2>
+            <form method="dialog">
+                <button class="botao-icone" aria-label="Fechar menu" autofocus>×</button>
+            </form>
+        </div>
+        <p>Versão 6.7.6.7 beta</p>
+        <ul class="lista">
+            <li><button class="servico" type="button" disabled>Termos de uso e aviso de privacidade</button></li>
+            <li><button class="servico" type="button" disabled>Sair do aplicativo</button></li>
+            <li><button class="servico" type="button" disabled>Deslogar e sair</button></li>
+        </ul>
+    </dialog>
+</body>
+</html>

@@ -36,12 +36,12 @@ button {
 }
 
 button:disabled {
-    color: #526078;
+    color: var(--texto-secundario);
     cursor: default;
 }
 
 :focus-visible {
-    outline: 3px solid #a66300;
+    outline: 3px solid var(--foco);
     outline-offset: 2px;
 }
 
@@ -58,7 +58,7 @@ button:disabled {
 }
 
 .cabecalho {
-    background: white;
+    background: var(--superficie);
     border-top: 4px solid var(--azul);
     border-bottom: 1px solid var(--borda);
 }
@@ -126,7 +126,7 @@ button:disabled {
 }
 
 .servicos {
-    background: white;
+    background: var(--superficie);
     border: 1px solid var(--borda);
     border-radius: 1rem;
     padding: .75rem 1rem;
@@ -155,7 +155,7 @@ h2 {
     min-height: 3.25rem;
     padding: .45rem .25rem;
     border: 0;
-    background: white;
+    background: var(--superficie);
     text-align: left;
     font-weight: bold;
 }
@@ -179,7 +179,7 @@ a.servico:hover, button.botao-icone:enabled:hover {
     position: fixed;
     inset: auto 0 0;
     padding-bottom: env(safe-area-inset-bottom);
-    background: white;
+    background: var(--superficie);
     border-top: 1px solid var(--borda);
     box-shadow: 0 -4px 16px #102d6210;
 }
@@ -198,7 +198,7 @@ a.servico:hover, button.botao-icone:enabled:hover {
     min-height: 4.5rem;
     padding: .25rem 0;
     border: 0;
-    background: white;
+    background: var(--superficie);
     font-size: .875rem;
 }
 
@@ -233,6 +233,7 @@ a.servico:hover, button.botao-icone:enabled:hover {
     padding: 1.25rem;
     border: 0;
     border-radius: 0 1rem 1rem 0;
+    background: var(--superficie);
     color: var(--texto);
 }
 
@@ -247,7 +248,7 @@ a.servico:hover, button.botao-icone:enabled:hover {
 
 .menu p {
     margin-block: .5rem 1rem;
-    color: #526078;
+    color: var(--texto-secundario);
 }
 
 .menu .lista {
@@ -261,7 +262,7 @@ a.servico:hover, button.botao-icone:enabled:hover {
 .login {
     min-height: 100vh;
     min-height: 100dvh;
-    background-color: var(--azul-escuro);
+    background-color: #102d62;
     background-image:
         radial-gradient(ellipse at 16% 22%, rgba(80, 214, 235, .24), transparent 48%),
         linear-gradient(150deg, rgba(19, 81, 180, .32), rgba(10, 31, 67, .92) 88%),
@@ -310,7 +311,7 @@ a.servico:hover, button.botao-icone:enabled:hover {
     padding: .75rem 1.5rem;
     border: 1px solid #ffffff75;
     border-radius: 2rem;
-    background: linear-gradient(135deg, var(--azul), var(--azul-escuro));
+    background: linear-gradient(135deg, var(--acao), var(--acao-hover));
     box-shadow: 0 .5rem 1.25rem #102d6266;
     color: white;
     font-weight: bold;
@@ -319,7 +320,7 @@ a.servico:hover, button.botao-icone:enabled:hover {
 
 .login .botãoLoginGov:hover {
     border-color: white;
-    background: var(--azul);
+    background: var(--acao);
 }
 
 .login .botãoLoginGov:focus-visible {
