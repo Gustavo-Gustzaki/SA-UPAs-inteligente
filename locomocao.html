@@ -45,9 +45,22 @@
             </div>
         </section>
         <div id="container-mapa" class="mapa-wrapper">
+            <form id="controles-mapa" class="controles-mapa" aria-describedby="aviso-simulacao">
+                <div class="campo-origem">
+                    <label for="origem-mapa">Bairro ou endereço em Joinville</label>
+                    <input id="origem-mapa" type="search" placeholder="Ex.: Costa e Silva" required>
+                </div>
+                <button id="buscar-origem" type="submit" disabled>Buscar</button>
+                <button id="usar-gps" type="button" disabled>Meu GPS</button>
+                <label class="caso-urgente">
+                    <input id="caso-urgente" type="checkbox" disabled>
+                    Caso Urgente
+                </label>
+            </form>
+            <p id="aviso-simulacao" class="aviso-simulacao">O ranking usa dados simulados de fila e equipe. “Caso Urgente” altera a simulação. A classificação de risco é feita pela equipe de saúde.</p>
             <div id="mapa-upas" class="mapa-canvas" role="region" aria-label="Mapa das UPAs"></div>
             <div id="painel-resultado" class="painel-info" role="status">
-                📍 Localizando você para calcular a melhor UPA...
+                Busque um bairro ou endereço, ou use Meu GPS para comparar as rotas.
             </div>
         </div>
     </main>
