@@ -125,6 +125,17 @@ button:disabled {
     object-fit: contain;
 }
 
+.mapa-upas {
+    display: block;
+    width: 100%;
+    max-width: 56rem;
+    height: clamp(20rem, 60vh, 34rem);
+    margin-inline: auto;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 1rem;
+}
+
 .servicos {
     background: var(--superficie);
     border: 1px solid var(--borda);
@@ -301,30 +312,39 @@ a.servico:hover, button.servico:enabled:hover, button.botao-icone:enabled:hover 
     height: auto;
 }
 
-.login .botãoLoginGov {
+.login .formulario-login {
     display: grid;
-    place-items: center;
-    width: min(calc(100% - 2rem), 15rem);
-    min-height: 3.25rem;
-    margin: clamp(1rem, 3vw, 1.5rem) auto 0;
-    margin-top: 10rem;
-    padding: .75rem 1.5rem;
-    border: 1px solid #ffffff75;
-    border-radius: 2rem;
-    background: linear-gradient(135deg, var(--acao), var(--acao-hover));
-    box-shadow: 0 .5rem 1.25rem #102d6266;
+    gap: .75rem;
+    width: min(calc(100% - 2rem), 25rem);
+    margin: 1.5rem auto;
+    padding: 1.5rem;
+    border-radius: 1.25rem;
+    background: white;
+    color: #102d62;
+    color-scheme: light;
+}
+
+.formulario-login input,
+.formulario-login button {
+    padding: .75rem;
+    border: 1px solid #65748d;
+    border-radius: .5rem;
+    font: inherit;
+}
+
+.formulario-login button {
+    background: #174c9e;
     color: white;
     font-weight: bold;
-    text-align: center;
+    cursor: pointer;
 }
 
-.login .botãoLoginGov:hover {
-    border-color: white;
-    background: var(--acao);
+#erro-login {
+    color: #a11423;
 }
 
-.login .botãoLoginGov:focus-visible {
-    outline-color: #ffc83f;
+#erro-login:empty {
+    margin: -.75rem 0 0;
 }
 
 /* Começo da parte calculada do index. */

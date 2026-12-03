@@ -33,3 +33,14 @@
     --acao-hover: #2054a8;
     --perigo: #ffaaa4;
 }
+
+a.botao-icone {
+    display: grid;
+    place-items: center;
+    text-decoration: none;
+}
+
+a.botao-icone:hover,
+a.botao-icone[aria-current="page"] {
+    background-color: var(--azul-hover);
+}

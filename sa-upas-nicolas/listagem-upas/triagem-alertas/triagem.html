@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 
 <head>
+    <script src="../../../auth.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -42,12 +43,11 @@
 
                 </button>
 
-                <button class="botao-icone" type="button"
-                        aria-label="Perfil" disabled>
+                <a class="botao-icone" href="../../../perfil.html" aria-label="Perfil">
 
                     <span aria-hidden="true">👤︎</span>
 
-                </button>
+                </a>
 
             </div>
 
@@ -279,12 +279,9 @@
 
             </a>
 
-            <button class="localizacao" type="button" disabled>
-
-                <span class="simbolo" aria-hidden="true">📍︎</span>
-                Localizar
-
-            </button>
+            <a class="localizacao" href="../../../locomocao.html">
+                <span class="simbolo" aria-hidden="true">🔍</span> Localizar
+            </a>
 
             <a href="../listagem.html">
 
@@ -346,7 +343,7 @@
             </li>
 
             <li>
-                <button class="servico" type="button" disabled>
+                <button class="servico" type="button" data-sair>
                     Deslogar e sair
                 </button>
             </li>

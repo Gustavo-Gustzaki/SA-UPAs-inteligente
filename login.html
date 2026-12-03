@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
     <script src="tema.js"></script>
+    <script src="auth.js" data-pagina-login></script>
     <link rel="stylesheet" href="tema.css">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="notificacoes.css">
@@ -38,7 +39,16 @@
         <img src="assets/santa-catarina.svg" alt="santa catarina">
     </section>
 
-    <a href="https://sso.acesso.gov.br/login?client_id=www.gov.br&authorization_id=1a21faadf86" class="botãoLoginGov">Entrar com gov.br</a>
+    <form id="formulario-login" class="formulario-login" method="post">
+        <h1>Entrar</h1>
+        <p>Entre para ter acesso a todas funções do site</p>
+        <label for="usuario">Usuário</label>
+        <input id="usuario" name="usuario" autocomplete="username" required>
+        <label for="senha">Senha</label>
+        <input id="senha" name="senha" type="password" autocomplete="current-password" required>
+        <p id="erro-login" role="alert"></p>
+        <button type="submit">Entrar</button>
+    </form>
 
 
 </body>

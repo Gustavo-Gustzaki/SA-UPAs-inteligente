@@ -1,0 +1,60 @@
+.perfil {
+    max-width: 40rem;
+    margin-block: 1.25rem;
+}
+
+.perfil-cartao {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    padding: clamp(1rem, 5vw, 2rem);
+    text-align: center;
+}
+
+.perfil-avatar {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: .4rem;
+    width: 8rem;
+    height: 8rem;
+    border-radius: 50%;
+    color: var(--azul);
+    background: var(--azul-claro);
+}
+
+.perfil-avatar-cabeca {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.perfil-avatar-corpo {
+    width: 4rem;
+    height: 2rem;
+    border-radius: 2rem 2rem .5rem .5rem;
+    background: currentColor;
+}
+
+.perfil-dados {
+    width: 100%;
+    margin: 0;
+    text-align: left;
+}
+
+.perfil-dados div {
+    padding: .75rem 0;
+    border-top: 1px solid var(--borda);
+}
+
+.perfil-dados dt {
+    color: var(--texto-secundario);
+    font-size: .875rem;
+}
+
+.perfil-dados dd {
+    margin: 0;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}

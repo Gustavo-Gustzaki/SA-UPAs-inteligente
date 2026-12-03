@@ -1,6 +1,7 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+    <script src="auth.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UPAs Inteligente</title>
@@ -24,9 +25,9 @@
                         data-notificacoes aria-haspopup="dialog" aria-controls="painel-notificacoes">
                     <span aria-hidden="true">🔔︎</span>
                 </button>
-                <button class="botao-icone" type="button" aria-label="Perfil" disabled>
+                <a class="botao-icone" href="perfil.html" aria-label="Perfil">
                     <span aria-hidden="true">👤︎</span>
-                </button>
+                </a>
             </div>
         </div>
     </header>
@@ -82,9 +83,9 @@
                 <span class="simbolo" aria-hidden="true">⚠︎</span>
                 Alertas
             </a>
-            <button class="localizacao" type="button" disabled>
-                <span class="simbolo" aria-hidden="true">📍︎</span> Localizar
-            </button>
+            <a class="localizacao" href="locomocao.html">
+                <span class="simbolo" aria-hidden="true">🔍</span> Localizar
+            </a>
             <a href="sa-upas-nicolas/listagem-upas/listagem.html">
                 <span class="simbolo" aria-hidden="true">✚</span> UPAs
             </a>
@@ -105,7 +106,7 @@
         <ul class="lista">
             <li><button class="servico" type="button" disabled>Termos de uso e aviso de privacidade</button></li>
             <li><button class="servico" type="button" disabled>Sair do aplicativo</button></li>
-            <li><button class="servico" type="button" disabled>Deslogar e sair</button></li>
+            <li><button class="servico" type="button" data-sair>Deslogar e sair</button></li>
         </ul>
     </dialog>
 </body>

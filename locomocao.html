@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <script src="auth.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Localizar | UPAs Inteligente</title>
+    <script src="tema.js"></script>
+    <link rel="stylesheet" href="tema.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="notificacoes.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="locomocao.css">
+    <script src="notificacoes.js" defer></script>
+    <script src="script.js" defer></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+    <script src="locomocao.js" defer></script>
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        <div class="limite linha">
+            <a class="marca" href="index.html">
+                <span class="marca-sus">SUS</span>
+                <span>UPAs Inteligente</span>
+            </a>
+
+            <div class="acoes">
+                <button class="botao-icone" type="button" aria-label="Notificações"
+                        data-notificacoes aria-haspopup="dialog" aria-controls="painel-notificacoes">
+                    <span aria-hidden="true">🔔︎</span>
+                </button>
+                <a class="botao-icone" href="perfil.html" aria-label="Perfil">
+                    <span aria-hidden="true">👤︎</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="limite">
+        <section class="saudacao" aria-labelledby="titulo">
+            <div>
+                <h1 id="titulo">Localizar</h1>
+            </div>
+        </section>
+        <div id="container-mapa" class="mapa-wrapper">
+            <div id="mapa-upas" class="mapa-canvas" role="region" aria-label="Mapa das UPAs"></div>
+            <div id="painel-resultado" class="painel-info" role="status">
+                📍 Localizando você para calcular a melhor UPA...
+            </div>
+        </div>
+    </main>
+
+    <nav class="navegacao" aria-label="Navegação principal">
+        <div class="limite atalhos">
+            <a href="index.html">
+                <span class="simbolo" aria-hidden="true">⌂</span> Início
+            </a>
+            <a href="sa-upas-nicolas/listagem-upas/triagem-alertas/triagem.html">
+                <span class="simbolo" aria-hidden="true">⚠︎</span>
+                Alertas
+            </a>
+            <a class="localizacao" href="locomocao.html" aria-current="page">
+                <span class="simbolo" aria-hidden="true">🔍</span> Localizar
+            </a>
+            <a href="sa-upas-nicolas/listagem-upas/listagem.html">
+                <span class="simbolo" aria-hidden="true">✚</span> UPAs
+            </a>
+            <button id="abrir-menu" type="button" aria-haspopup="dialog" aria-controls="menu">
+                <span class="simbolo" aria-hidden="true">☰</span> Menu
+            </button>
+        </div>
+    </nav>
+
+    <dialog id="menu" class="menu" aria-labelledby="titulo-menu">
+        <div class="linha">
+            <h2 id="titulo-menu">SUS</h2>
+            <form method="dialog">
+                <button class="botao-icone" aria-label="Fechar menu" autofocus>×</button>
+            </form>
+        </div>
+        <p>Versão 6.7.6.7 beta</p>
+        <ul class="lista">
+            <li><button class="servico" type="button" disabled>Termos de uso e aviso de privacidade</button></li>
+            <li><button class="servico" type="button" disabled>Sair do aplicativo</button></li>
+            <li><button class="servico" type="button" data-sair>Deslogar e sair</button></li>
+        </ul>
+    </dialog>
+
+</body>
+</html>
