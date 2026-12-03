@@ -576,3 +576,7 @@ main {
         align-self: flex-end;
     }
 }
+#abrir-menu {
+    color: var(--azul);
+}
+

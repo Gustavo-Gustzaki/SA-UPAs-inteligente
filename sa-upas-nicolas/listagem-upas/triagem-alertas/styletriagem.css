@@ -644,3 +644,7 @@ main {
         width: 100%;
     }
 }
+#abrir-menu {
+    color: var(--azul);
+}
+

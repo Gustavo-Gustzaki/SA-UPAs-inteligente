@@ -1,4 +1,4 @@
-ï»¿:root {
+:root {
     --azul: #1351b4;
     --azul-escuro: #102d62;
     --azul-claro: #edf4ff;
@@ -202,6 +202,7 @@ a.servico:hover, button.servico:enabled:hover, button.botao-icone:enabled:hover 
 }
 
 .atalhos a, .atalhos button {
+    color: var(--azul);
     display: grid;
     justify-items: center;
     align-content: center;
@@ -268,7 +269,7 @@ a.servico:hover, button.servico:enabled:hover, button.botao-icone:enabled:hover 
 
 /* Fim do css do index */
 
-/*ComeÃ§o do css do login */
+/*Começo do css do login */
 
 .login {
     min-height: 100vh;
@@ -347,7 +348,7 @@ a.servico:hover, button.servico:enabled:hover, button.botao-icone:enabled:hover 
     margin: -.75rem 0 0;
 }
 
-/* ComeÃ§o da parte calculada do index. */
+/* Começo da parte calculada do index. */
 
 @media (min-width: 48rem) {
     .saudacao {
@@ -381,4 +382,7 @@ a.servico:hover, button.servico:enabled:hover, button.botao-icone:enabled:hover 
         padding: .5rem .75rem;
         border-radius: .65rem;
     }
+}
+button.servico:enabled {
+    color: var(--azul);
 }
