@@ -1,0 +1,735 @@
+
+/* ==========================================================
+   01. CONFIGURAÇÕES GERAIS
+========================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+:root {
+    --azul-escuro: #071936;
+    --azul: #0056D2;
+    --azul-claro: #eaf4fc;
+    --fundo: #f4f7fb;
+    --branco: #ffffff;
+    --texto: #26364a;
+    --texto-2: #263b5a;
+    --cinza: #718096;
+    --muted: #8490a1;
+    --borda: #e1e8f0;
+    --verde: #16865b;
+    --sombra: 0 3px 12px rgba(7, 25, 54, 0.06);
+}
+
+body {
+    background: var(--fundo);
+    color: var(--texto);
+    min-height: 100vh;
+}
+
+
+/* ==========================================================
+   02. BARRA LATERAL - SUS INTELIGENTE
+========================================================== */
+
+#barra-lateral {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100vh;
+    padding: 28px 20px;
+    background: linear-gradient(180deg, #071936 0%, #0a2854 100%);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 0 18px rgba(7, 25, 54, 0.10);
+    overflow-y: auto;
+}
+
+.barra-topo {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 0 8px;
+    margin-bottom: 28px;
+    color: white;
+}
+
+#logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #0056D2;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+#barra-h2 {
+    font-size: 15px;
+    letter-spacing: 0.5px;
+}
+
+#barra-h2 span {
+    color: #70aaff;
+}
+
+.barra-subtitulo {
+    color: #a9bad3;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.barra-divisor {
+    height: 1px;
+    background: rgba(255,255,255,0.13);
+    margin-bottom: 28px;
+    flex-shrink: 0;
+}
+
+.barra-titulo {
+    color: #8298b8;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.4px;
+    padding: 0 10px;
+    margin-bottom: 12px;
+}
+
+.barra-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.barra-botao {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    padding: 13px 12px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: #c6d3e6;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.barra-botao:hover {
+    background: rgba(255,255,255,0.09);
+    color: white;
+}
+
+.barra-botao.ativo {
+    background: rgba(61, 132, 231, 0.22);
+    border-color: rgba(112, 170, 255, 0.2);
+    color: white;
+}
+
+.barra-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    flex-shrink: 0;
+    font-size: 20px;
+}
+
+.barra-titulo-ia {
+    margin-top: 38px;
+}
+
+.barra-menu a {
+    text-decoration: none;
+}
+
+.barra-menu a:visited {
+    color: #c3d3e5;
+}
+
+.barra-menu a.ativo {
+    color: #ffffff;
+}
+
+.barra-menu a.botao-ia {
+    color: #ffffff;
+}
+
+.barra-menu a:hover {
+    color: #ffffff;
+}
+
+
+/* ==========================================================
+   03. BOTÃO CONSULTAR IA
+========================================================== */
+
+.botao-ia {
+    margin-top: 12px;
+    background: linear-gradient(110deg, #0865dc, #3288f5);
+    color: white !important;
+    border: none;
+    box-shadow: 0 5px 16px rgba(0, 86, 210, 0.25);
+}
+
+.botao-ia:hover {
+    background: linear-gradient(110deg, #0756bd, #2677df);
+    color: white !important;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(0, 86, 210, 0.35);
+}
+
+.ia-icone {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.18);
+    font-size: 19px;
+}
+
+.botao-ia strong,
+.botao-ia small {
+    display: block;
+}
+
+.botao-ia strong {
+    font-size: 13px;
+}
+
+.botao-ia small {
+    margin-top: 3px;
+    font-size: 10px;
+    font-weight: normal;
+    color: #d6e7ff;
+}
+
+.ia-seta {
+    margin-left: auto;
+    font-size: 23px;
+    color: #d6e7ff;
+}
+
+
+/* ==========================================================
+   04. RODAPÉ DA BARRA LATERAL
+========================================================== */
+
+.barra-rodape {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: auto;
+    padding: 15px 10px;
+    border-top: 1px solid rgba(255,255,255,0.13);
+    flex-shrink: 0;
+}
+
+.rodape-status {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #20cf78;
+    box-shadow: 0 0 9px rgba(32,207,120,0.6);
+}
+
+.barra-rodape strong,
+.barra-rodape small {
+    display: block;
+}
+
+.barra-rodape strong {
+    color: #e5edfa;
+    font-size: 12px;
+}
+
+.barra-rodape small {
+    color: #8fa5c4;
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+
+/* ==========================================================
+   05. CONTEÚDO PRINCIPAL
+========================================================== */
+
+#principal {
+    margin-left: 250px;
+    padding: 30px;
+    min-height: 100vh;
+    width: calc(100% - 250px);
+}
+
+#header {
+    width: 100%;
+    padding: 25px;
+    margin-bottom: 25px;
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    box-shadow: var(--sombra);
+}
+
+#informacoes-header h1 {
+    color: var(--azul-escuro);
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+#informacoes-header p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+#conteudo {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+
+/* ==========================================================
+   06. BLOCOS DA TRIAGEM
+========================================================== */
+
+.bloco-triagem {
+    width: 100%;
+    padding: 25px;
+    margin-bottom: 22px;
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    box-shadow: var(--sombra);
+}
+
+.titulo-bloco {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.titulo-bloco h2 {
+    color: var(--azul-escuro);
+    font-size: 19px;
+    margin-bottom: 6px;
+}
+
+.titulo-bloco p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.numero-etapa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background-color: #E8F1FF;
+    color: var(--azul);
+    font-size: 15px;
+    font-weight: bold;
+}
+
+
+/* ==========================================================
+   07. ORGANIZAÇÃO DOS CAMPOS
+========================================================== */
+
+.grade-triagem {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.campo-triagem {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.campo-completo {
+    grid-column: 1 / -1;
+}
+
+.campo-triagem label {
+    color: var(--texto-2);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+/* ==========================================================
+   08. INPUTS, SELECTS E TEXTAREA
+========================================================== */
+
+.campo-triagem input,
+.campo-triagem select,
+.campo-triagem textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    background-color: white;
+    color: var(--texto);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.campo-triagem input:focus,
+.campo-triagem select:focus,
+.campo-triagem textarea:focus {
+    border-color: var(--azul);
+    box-shadow: 0 0 0 3px rgba(0, 86, 210, 0.08);
+}
+
+.campo-triagem input[readonly] {
+    background-color: #F3F6FA;
+    color: var(--muted);
+    cursor: not-allowed;
+}
+
+.campo-triagem textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+
+/* ==========================================================
+   09. PESQUISA DE PACIENTE
+========================================================== */
+
+.linha-pesquisa {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    width: 100%;
+}
+
+.linha-pesquisa input {
+    flex: 1;
+    min-width: 0;
+}
+
+#botao-pesquisar {
+    padding: 0 22px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(110deg, #0865DC, #3288F5);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#botao-pesquisar:hover {
+    background: var(--azul-escuro);
+}
+
+
+/* ==========================================================
+   10. MENSAGEM DA PESQUISA
+========================================================== */
+
+#mensagem-pesquisa {
+    font-size: 13px;
+    margin-top: 3px;
+}
+
+.sucesso {
+    color: #168044;
+}
+
+.erro {
+    color: #C62828;
+}
+
+
+/* ==========================================================
+   11. CLASSIFICAÇÃO DA TRIAGEM
+========================================================== */
+
+#resultado-prioridade {
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: 8px;
+    background-color: #EEF4FC;
+    border-left: 4px solid var(--azul);
+    color: var(--texto-2);
+    font-size: 14px;
+}
+
+#resultado-prioridade p {
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+.prioridade-baixa {
+    border-left-color: #16865b !important;
+}
+
+.prioridade-moderada {
+    border-left-color: #d69e18 !important;
+}
+
+.prioridade-alta {
+    border-left-color: #e67e22 !important;
+}
+
+.prioridade-urgente {
+    border-left-color: #c62828 !important;
+}
+
+
+/* ==========================================================
+   12. SELEÇÃO DA UPA
+========================================================== */
+
+#upa-encaminhamento {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    background-color: white;
+    color: var(--texto);
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+#upa-encaminhamento:focus {
+    border-color: var(--azul);
+    box-shadow: 0 0 0 3px rgba(0, 86, 210, 0.08);
+}
+
+
+/* ==========================================================
+   13. CAMPO DE MOTIVO INFANTIL
+========================================================== */
+
+#campo-motivo-infantil {
+    display: none;
+}
+
+
+/* ==========================================================
+   14. MENSAGENS DO FORMULÁRIO
+========================================================== */
+
+#mensagem-formulario {
+    margin-bottom: 15px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.mensagem-sucesso {
+    color: #168044;
+}
+
+.mensagem-erro {
+    color: #C62828;
+}
+
+
+/* ==========================================================
+   15. BOTÕES DO FORMULÁRIO
+========================================================== */
+
+#botoes-formulario {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+#botoes-formulario button {
+    padding: 14px 22px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#botao-limpar {
+    background-color: #E5EAF1;
+    color: var(--texto);
+}
+
+#botao-limpar:hover {
+    background-color: #071936;
+    color: white;
+}
+
+#botao-encaminhar {
+    background: linear-gradient(110deg, #0865DC, #3288F5);
+    color: white;
+    box-shadow: 0 5px 16px rgba(0, 86, 210, 0.2);
+}
+
+#botao-encaminhar:hover {
+    background: var(--azul-escuro);
+}
+
+
+/* ==========================================================
+   16. LISTA DE ENCAMINHAMENTOS
+========================================================== */
+
+#secao-encaminhamentos {
+    margin-top: 25px;
+}
+
+#lista-encaminhamentos {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#lista-encaminhamentos > p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.card-encaminhamento,
+.item-encaminhamento {
+    padding: 18px;
+    border: 1px solid var(--borda);
+    border-radius: 9px;
+    background-color: #FAFCFF;
+    transition: 0.2s;
+}
+
+.card-encaminhamento:hover,
+.item-encaminhamento:hover {
+    border-color: var(--azul);
+    box-shadow: var(--sombra);
+}
+
+.card-encaminhamento h3,
+.item-encaminhamento h3 {
+    color: var(--azul);
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.card-encaminhamento p,
+.item-encaminhamento p {
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* ==========================================================
+   17. RESPONSIVIDADE
+========================================================== */
+
+@media (max-width: 900px) {
+
+    #barra-lateral {
+        position: relative;
+        width: 100%;
+        height: auto;
+        min-height: auto;
+    }
+
+    #menu-lateral {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .barra-rodape {
+        margin-top: 25px;
+    }
+
+    #principal {
+        width: 100%;
+        margin-left: 0;
+        padding: 20px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    #barra-lateral {
+        padding: 20px 15px;
+    }
+
+    #menu-lateral {
+        grid-template-columns: 1fr;
+    }
+
+    #principal {
+        padding: 12px;
+    }
+
+    #header {
+        padding: 18px;
+    }
+
+    #informacoes-header h1 {
+        font-size: 21px;
+    }
+
+    .bloco-triagem {
+        padding: 18px;
+    }
+
+    .grade-triagem {
+        grid-template-columns: 1fr;
+    }
+
+    .campo-completo {
+        grid-column: auto;
+    }
+
+    .linha-pesquisa {
+        flex-direction: column;
+    }
+
+    #botao-pesquisar {
+        padding: 13px;
+    }
+
+    #botoes-formulario {
+        flex-direction: column;
+    }
+
+    #botoes-formulario button {
+        width: 100%;
+    }
+
+}

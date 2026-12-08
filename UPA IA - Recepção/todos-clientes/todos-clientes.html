@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes Cadastrados | SUS Inteligente</title>
+
+    <link rel="stylesheet" href="todos-cliente.css">
+    <script src="todos-cliente.js" defer></script>
+</head>
+
+<body>
+
+    <!-- ======================================================
+         BARRA LATERAL - MANTIDA
+    ======================================================= -->
+
+    <aside id="barra-lateral">
+
+        <div class="barra-topo">
+            <div id="logo">✚</div>
+
+            <div>
+                <h2 id="barra-h2">SUS <span>INTELIGENTE</span></h2>
+                <p class="barra-subtitulo">Saúde conectada</p>
+            </div>
+        </div>
+
+        <div class="barra-divisor"></div>
+
+        <p class="barra-titulo">MENU PRINCIPAL</p>
+
+        <nav class="barra-menu" aria-label="Menu principal">
+
+            <a href="../tela-inicial/index.html" class="barra-botao ativo">
+                <span class="barra-icone">🏠</span>
+                <span>Início</span>
+            </a>
+    
+            <a href="../cadastro-clientes/cadastro-cliente.html" class="barra-botao">
+                <span class="barra-icone">🪪</span>
+                <span>Cadastrar Clientes</span>
+            </a>
+    
+            <a href="../cadastro-medicos/cadastro-medicos.html" class="barra-botao">
+                <span class="barra-icone">👤</span>
+                <span>Cadastrar médico</span>
+            </a>
+            <a href="../definir-periculosidade/definir-periculosidade.html" class="barra-botao">
+                <span class="barra-icone">📋</span>
+                <span>triagem</span>
+            </a>
+            <a href="../todos-clientes/todos-clientes.html" class="barra-botao">
+                <span class="barra-icone">👥</span>
+                <span>Todos os Clientes</span>
+            </a>
+            <a href="../todos-medicos/todos-medicos.html" class="barra-botao">
+                <span class="barra-icone">🧑‍⚕️</span>
+                <span>Todos os Médicos</span>
+            </a>
+
+            <a href="../todas-triagens/todas-triagens.html" class="barra-botao">
+                <span class="barra-icone">🏥</span>
+                <span>Todos as triagens</span>
+            </a>
+            
+             <a href="../login/Login.html" class="barra-botao">
+                <span class="barra-icone">🔙</span>
+                <span>Sair</span>
+            </a>
+        </nav>
+
+        <div class="barra-rodape">
+
+            <div class="rodape-status"></div>
+
+            <div>
+                <strong>Sistema ativo</strong>
+                <small>Assistente SUS Inteligente</small>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ======================================================
+         CABEÇALHO
+    ======================================================= -->
+
+    <header id="cabecalho">
+
+        <div id="cabecalho-texto">
+            <p id="cabecalho-subtitulo">GESTÃO DE PACIENTES</p>
+
+            <h1>Clientes cadastrados</h1>
+
+            <p>Consulte e acompanhe todos os pacientes registrados no sistema.</p>
+        </div>
+
+        <div id="cabecalho-identificacao">
+
+            <div class="identificacao-icone">👩‍💼</div>
+
+            <div>
+                <strong>Recepcionista</strong>
+                <small>Painel administrativo</small>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ======================================================
+         CONTEÚDO PRINCIPAL
+    ======================================================= -->
+
+    <main id="principal">
+
+        <!-- APRESENTAÇÃO -->
+
+        <section id="painel-apresentacao">
+
+            <div>
+                <span id="painel-tag">CENTRAL DE CADASTROS</span>
+
+                <h2>Gerenciamento de pacientes</h2>
+
+                <p>
+                    Consulte os pacientes cadastrados, encontre informações
+                    rapidamente e acompanhe os registros realizados.
+                </p>
+            </div>
+
+            <div id="painel-icone">
+                <span>🗂️</span>
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             INDICADORES
+        =================================================== -->
+
+        <section id="indicadores">
+
+            <div class="indicador-card">
+
+                <div class="indicador-icone azul">👥</div>
+
+                <div>
+                    <p>Total de pacientes</p>
+                    <h2 id="total-clientes">0</h2>
+                    <small>Cadastros registrados</small>
+                </div>
+
+            </div>
+
+            <div class="indicador-card">
+
+                <div class="indicador-icone verde">✓</div>
+
+                <div>
+                    <p>Cadastros realizados</p>
+                    <h2 id="total-cadastros">0</h2>
+                    <small>Pacientes armazenados</small>
+                </div>
+
+            </div>
+
+            <div class="indicador-card">
+
+                <div class="indicador-icone laranja">🩺</div>
+
+                <div>
+                    <p>Triagens definidas</p>
+                    <h2 id="total-triagens">0</h2>
+                    <small>Classificações registradas</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             LISTAGEM DE CLIENTES
+        =================================================== -->
+
+        <section id="clientes">
+
+            <div id="clientes-titulo">
+
+                <div>
+                    <h2>Lista de pacientes</h2>
+                    <p>Todos os pacientes cadastrados no sistema.</p>
+                </div>
+
+                <span id="status-clientes">● Dados atualizados</span>
+
+            </div>
+
+
+            <!-- PESQUISA E FILTROS -->
+
+            <div id="filtros">
+
+                <div class="campo-pesquisa">
+
+                    <span>🔎</span>
+
+                    <input
+                        type="search"
+                        id="pesquisa-cliente"
+                        placeholder="Pesquisar por nome, sobrenome ou CPF..."
+                    >
+
+                </div>
+
+                <select id="filtro-risco">
+
+                    <option value="">Todas as classificações</option>
+                    <option value="Não definida">Não definida</option>
+                    <option value="Baixa">Baixa</option>
+                    <option value="Moderada">Moderada</option>
+                    <option value="Alta">Alta</option>
+                    <option value="Urgente">Urgente</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- TABELA -->
+
+            <div id="tabela-container">
+
+                <table id="tabela-clientes">
+
+                    <thead>
+
+                        <tr>
+                            <th>Paciente</th>
+                            <th>CPF</th>
+                            <th>Idade</th>
+                            <th>Telefone</th>
+                            <th>Classificação</th>
+                            <th>Ações</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="lista-clientes">
+
+                        <!-- JAVASCRIPT INSERE OS CLIENTES AQUI -->
+
+                    </tbody>
+
+                </table>
+
+                <div id="mensagem-vazia">
+
+                    <span>📂</span>
+
+                    <h3>Nenhum paciente encontrado</h3>
+
+                    <p>
+                        Ainda não existem pacientes cadastrados
+                        ou nenhum resultado corresponde à sua pesquisa.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div id="rodape-tabela">
+                <p id="quantidade-exibida">Exibindo 0 pacientes</p>
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             MODAL DE VISUALIZAÇÃO
+        =================================================== -->
+
+        <div id="modal-cliente" class="modal">
+
+            <div class="modal-conteudo">
+
+                <div class="modal-cabecalho">
+
+                    <div>
+                        <span>INFORMAÇÕES DO PACIENTE</span>
+                        <h2>Dados cadastrais</h2>
+                    </div>
+
+                    <button id="fechar-modal" type="button">×</button>
+
+                </div>
+
+                <div id="dados-cliente">
+
+                    <!-- JAVASCRIPT INSERE OS DADOS AQUI -->
+
+                </div>
+
+                <div class="modal-rodape">
+
+                    <button type="button" id="botao-fechar">
+                        Fechar
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ======================================================
+         RODAPÉ
+    ======================================================= -->
+
+    <footer>
+
+        <p>© 2026 <span>SUS Inteligente</span> - Sistema de Gestão em Saúde.</p>
+
+        <p>Plataforma de gerenciamento de pacientes.</p>
+
+    </footer>
+
+</body>
+</html>

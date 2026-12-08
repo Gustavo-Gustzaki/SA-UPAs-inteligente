@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Triagem de Pacientes | SUS Inteligente</title>
+
+    <link rel="stylesheet" href="todas-triagens.css">
+    <script src="todas-triagens.js" defer></script>
+</head>
+
+<body>
+
+    <!-- BARRA LATERAL -->
+
+    <aside id="barra-lateral">
+
+        <div class="barra-topo">
+            <div id="logo">✚</div>
+
+            <div>
+                <h2 id="barra-h2">SUS <span>INTELIGENTE</span></h2>
+                <p class="barra-subtitulo">Saúde conectada</p>
+            </div>
+        </div>
+
+        <div class="barra-divisor"></div>
+
+        <p class="barra-titulo">MENU PRINCIPAL</p>
+
+        <nav class="barra-menu" aria-label="Menu principal">
+
+            <a href="../tela-inicial/index.html" class="barra-botao ativo">
+                <span class="barra-icone">🏠</span>
+                <span>Início</span>
+            </a>
+
+            <a href="../cadastro-clientes/cadastro-cliente.html" class="barra-botao">
+                <span class="barra-icone">🪪</span>
+                <span>Cadastrar Clientes</span>
+            </a>
+
+            <a href="../cadastro-medicos/cadastro-medicos.html" class="barra-botao">
+                <span class="barra-icone">👤</span>
+                <span>Cadastrar médico</span>
+            </a>
+
+            <a href="../definir-periculosidade/definir-periculosidade.html" class="barra-botao">
+                <span class="barra-icone">📋</span>
+                <span>Triagem</span>
+            </a>
+
+            <a href="../todos-clientes/todos-clientes.html" class="barra-botao">
+                <span class="barra-icone">👥</span>
+                <span>Todos os Clientes</span>
+            </a>
+
+            <a href="../todos-medicos/todos-medicos.html" class="barra-botao">
+                <span class="barra-icone">🧑‍⚕️</span>
+                <span>Todos os Médicos</span>
+            </a>
+
+            <a href="../todas-triagens/todas-triagens.html" class="barra-botao">
+                <span class="barra-icone">🏥</span>
+                <span>Todos as triagens</span>
+            </a>
+
+            <a href="../login/Login.html" class="barra-botao">
+                <span class="barra-icone">🔙</span>
+                <span>Sair</span>
+            </a>
+
+        </nav>
+
+        <div class="barra-rodape">
+            <div class="rodape-status"></div>
+
+            <div>
+                <strong>Sistema ativo</strong>
+                <small>Assistente SUS Inteligente</small>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- CABEÇALHO -->
+
+    <header id="cabecalho">
+
+        <div id="cabecalho-texto">
+
+            <p id="cabecalho-subtitulo">GESTÃO DE SAÚDE</p>
+
+            <h1>Triagem de pacientes</h1>
+
+            <p>Registre sintomas, avalie sinais vitais e documente a classificação de risco.</p>
+
+        </div>
+
+        <div id="cabecalho-identificacao">
+
+            <div class="identificacao-icone">👩‍💼</div>
+
+            <div>
+                <strong>Recepcionista</strong>
+                <small>Painel administrativo</small>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+
+    <main id="principal">
+
+        <!-- APRESENTAÇÃO -->
+
+        <section id="painel-apresentacao">
+
+            <div>
+
+                <span id="painel-tag">CENTRAL DE TRIAGEM</span>
+
+                <h2>Avaliação de pacientes</h2>
+
+                <p>
+                    Registre as informações clínicas iniciais do paciente
+                    e documente a avaliação realizada pela equipe responsável.
+                </p>
+
+            </div>
+
+            <div id="painel-icone">
+                <span>🩺</span>
+            </div>
+
+        </section>
+
+
+        <!-- INDICADORES -->
+
+        <section id="indicadores">
+
+            <div class="indicador-card">
+
+                <div class="indicador-icone azul">👥</div>
+
+                <div>
+                    <p>Total de triagens</p>
+                    <h2 id="total-triagens">0</h2>
+                    <small>Registros realizados</small>
+                </div>
+
+            </div>
+
+            <div class="indicador-card">
+
+                <div class="indicador-icone verde">✓</div>
+
+                <div>
+                    <p>Baixo risco</p>
+                    <h2 id="total-baixo">0</h2>
+                    <small>Classificações registradas</small>
+                </div>
+
+            </div>
+
+            <div class="indicador-card">
+
+                <div class="indicador-icone laranja">⚠</div>
+
+                <div>
+                    <p>Alta prioridade</p>
+                    <h2 id="total-alto">0</h2>
+                    <small>Alta e urgente</small>
+                </div>
+
+            </div>
+
+        </section>
+        <!-- HISTÓRICO DE TRIAGENS -->
+
+        <section id="historico-triagens">
+
+            <div id="historico-titulo">
+
+                <div>
+                    <h2>Histórico de triagens</h2>
+                    <p>Consulte as avaliações registradas no sistema.</p>
+                </div>
+
+                <span id="status-historico">● Registros</span>
+
+            </div>
+
+
+            <div id="filtros">
+
+                <div class="campo-pesquisa">
+
+                    <span>🔎</span>
+
+                    <input
+                        type="search"
+                        id="pesquisa-triagem"
+                        placeholder="Pesquisar paciente..."
+                    >
+
+                </div>
+
+                <select id="filtro-classificacao">
+
+                    <option value="">Todas as classificações</option>
+                    <option value="Baixa">Baixa</option>
+                    <option value="Moderada">Moderada</option>
+                    <option value="Alta">Alta</option>
+                    <option value="Urgente">Urgente</option>
+
+                </select>
+
+            </div>
+
+
+            <div id="tabela-container">
+
+                <table id="tabela-triagens">
+
+                    <thead>
+
+                        <tr>
+                            <th>Paciente</th>
+                            <th>Data</th>
+                            <th>Responsável</th>
+                            <th>Classificação</th>
+                            <th>Ações</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="lista-triagens">
+
+                        <!-- JAVASCRIPT INSERE AS TRIAGENS AQUI -->
+
+                    </tbody>
+
+                </table>
+
+
+                <div id="mensagem-vazia">
+
+                    <span>📂</span>
+
+                    <h3>Nenhuma triagem encontrada</h3>
+
+                    <p>
+                        Ainda não existem triagens registradas
+                        ou nenhum resultado corresponde à pesquisa.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div id="rodape-tabela">
+
+                <p id="quantidade-exibida">Exibindo 0 triagens</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- MODAL DE VISUALIZAÇÃO -->
+
+        <div id="modal-triagem" class="modal">
+
+            <div class="modal-conteudo">
+
+                <div class="modal-cabecalho">
+
+                    <div>
+                        <span>INFORMAÇÕES DA TRIAGEM</span>
+                        <h2>Dados da avaliação</h2>
+                    </div>
+
+                    <button id="fechar-modal" type="button">×</button>
+
+                </div>
+
+                <div id="dados-triagem">
+
+                    <!-- JAVASCRIPT INSERE OS DADOS AQUI -->
+
+                </div>
+
+                <div class="modal-rodape">
+
+                    <button type="button" id="botao-fechar">
+                        Fechar
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+
+    <footer>
+
+        <p>© 2026 <span>SUS Inteligente</span> - Sistema de Gestão em Saúde.</p>
+
+        <p>Plataforma de gerenciamento e triagem de pacientes.</p>
+
+    </footer>
+
+</body>
+</html>
