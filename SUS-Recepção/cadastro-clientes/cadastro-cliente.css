@@ -1,0 +1,551 @@
+
+/* ==========================================================
+   CONFIGURAÇÕES GERAIS
+========================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f1f5fa;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #17243a;
+}
+
+
+/* ==========================================================
+   BARRA LATERAL
+========================================================== */
+
+#barra-lateral {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100vh;
+    padding: 28px 20px;
+    background: linear-gradient(180deg, #071936 0%, #0a2854 100%);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 0 18px rgba(7, 25, 54, 0.10);
+}
+
+.barra-topo {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 0 8px;
+    margin-bottom: 28px;
+    color: white;
+}
+
+#logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #0056D2;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+#barra-h2 {
+    font-size: 15px;
+    letter-spacing: 0.5px;
+}
+
+#barra-h2 span {
+    color: #70aaff;
+}
+
+.barra-subtitulo {
+    color: #a9bad3;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.barra-divisor {
+    height: 1px;
+    background: rgba(255,255,255,0.13);
+    margin-bottom: 28px;
+}
+
+.barra-titulo {
+    color: #8298b8;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.4px;
+    padding: 0 10px;
+    margin-bottom: 12px;
+}
+
+.barra-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.barra-botao {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    padding: 13px 12px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: #c6d3e6;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.barra-botao:hover {
+    background: rgba(255,255,255,0.09);
+    color: white;
+}
+
+.barra-botao.ativo {
+    background: rgba(61, 132, 231, 0.22);
+    border-color: rgba(112, 170, 255, 0.2);
+    color: white;
+}
+
+.barra-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    font-size: 20px;
+}
+
+.barra-menu a {
+    text-decoration: none;
+}
+
+.barra-menu a:visited {
+    color: #c3d3e5;
+}
+
+.barra-menu a.ativo {
+    color: #ffffff;
+}
+
+.barra-menu a:hover {
+    color: #ffffff;
+}
+
+.barra-rodape {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.07);
+    color: white;
+}
+
+.barra-rodape strong {
+    display: block;
+    font-size: 12px;
+}
+
+.barra-rodape small {
+    display: block;
+    margin-top: 3px;
+    font-size: 10px;
+    color: #a9bad3;
+}
+
+.rodape-status {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #21bd78;
+}
+
+
+/* ==========================================================
+   CONTEÚDO PRINCIPAL
+========================================================== */
+
+#conteudo-cadastro {
+    margin-left: 250px;
+    padding: 14px;
+    width: calc(100% - 250px);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+
+/* ==========================================================
+   CABEÇALHO
+========================================================== */
+
+#cabecalho-cadastro {
+    background-color: #ffffff;
+    border-left: 5px solid #0056D2;
+    border-radius: 14px;
+    padding: 30px;
+    min-height: 142px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.substitui {
+    display: block;
+    color: #0056D2;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+#cabecalho-cadastro h1 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #17243a;
+    margin-bottom: 9px;
+}
+
+#cabecalho-cadastro p {
+    color: #7b8798;
+    font-size: 13px;
+}
+
+
+/* ==========================================================
+   ETAPAS DO CADASTRO
+========================================================== */
+
+#etapas-cadastro {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#etapas-cadastro span {
+    width: 38px;
+    height: 38px;
+    background-color: #edf3ff;
+    color: #0056D2;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 13px;
+    font-weight: bold;
+}
+
+
+/* ==========================================================
+   FORMULÁRIO
+========================================================== */
+
+#formulario-cliente {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    width: 100%;
+}
+
+
+/* ==========================================================
+   CARDS
+========================================================== */
+
+.card-cadastro {
+    background-color: #ffffff;
+    border-radius: 14px;
+    padding: 25px;
+    min-width: 0;
+    box-shadow: 0 3px 12px rgba(30, 60, 100, 0.035);
+}
+
+.card-cadastro:first-child,
+.card-cadastro:last-child {
+    grid-column: 1 / -1;
+}
+
+
+/* ==========================================================
+   TÍTULOS DAS SEÇÕES
+========================================================== */
+
+.titulo-secao {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.numero-secao {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #edf3ff;
+    color: #0056D2;
+    border-radius: 10px;
+
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.titulo-secao h2 {
+    font-size: 18px;
+    color: #26384d;
+    margin-bottom: 5px;
+}
+
+.titulo-secao p {
+    font-size: 12px;
+    color: #8490a0;
+}
+
+
+/* ==========================================================
+   GRADE DOS CAMPOS
+========================================================== */
+
+.grade-cadastro {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.campo-largo {
+    grid-column: span 2;
+}
+
+
+/* ==========================================================
+   CAMPOS DO FORMULÁRIO
+========================================================== */
+
+.campo-cadastro {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.campo-cadastro label {
+    color: #26384d;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+.campo-cadastro input,
+.campo-cadastro textarea,
+.campo-cadastro select {
+    width: 100%;
+    background-color: #f5f7fb;
+    border: 1px solid #dce3ed;
+    border-radius: 9px;
+
+    padding: 13px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    color: #26384d;
+
+    outline: none;
+    transition: 0.2s;
+}
+
+.campo-cadastro input {
+    height: 45px;
+}
+
+.campo-cadastro textarea {
+    min-height: 140px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.campo-cadastro input:focus,
+.campo-cadastro textarea:focus,
+.campo-cadastro select:focus {
+    border-color: #0056D2;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(0, 86, 210, 0.08);
+}
+
+.campo-cadastro input::placeholder,
+.campo-cadastro textarea::placeholder {
+    color: #8993a1;
+}
+
+
+/* ==========================================================
+   AVISO DE SEGURANÇA
+========================================================== */
+
+.aviso-cadastro {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    background-color: #f2f6fc;
+    border: 1px solid #e1e9f5;
+    border-radius: 9px;
+
+    padding: 17px;
+    margin-bottom: 24px;
+}
+
+.aviso-cadastro span {
+    font-size: 21px;
+}
+
+.aviso-cadastro p {
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+
+/* ==========================================================
+   BOTÕES
+========================================================== */
+
+.acoes-cadastro {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+}
+
+.acoes-cadastro button {
+    border: none;
+    border-radius: 8px;
+    padding: 13px 20px;
+
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.btn-cancelar {
+    background-color: #edf1f7;
+    color: #536276;
+}
+
+.btn-cancelar:hover {
+    background-color: #dce3ed;
+    color: #17243a;
+}
+
+.btn-salvar {
+    background-color: #0056D2;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 86, 210, 0.18);
+}
+
+.btn-salvar:hover {
+    background-color: #003f9e;
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================================
+   RESPONSIVIDADE
+========================================================== */
+
+@media (max-width: 1000px) {
+
+    #formulario-cliente {
+        grid-template-columns: 1fr;
+    }
+
+    .card-cadastro:first-child,
+    .card-cadastro:last-child {
+        grid-column: auto;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    #conteudo-cadastro {
+        margin-left: 0;
+        width: 100%;
+        padding: 12px;
+    }
+
+    #cabecalho-cadastro {
+        padding: 22px;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #cabecalho-cadastro h1 {
+        font-size: 23px;
+    }
+
+    .card-cadastro {
+        padding: 20px;
+    }
+
+    .grade-cadastro {
+        grid-template-columns: 1fr;
+    }
+
+    .campo-largo {
+        grid-column: auto;
+    }
+
+    .acoes-cadastro {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .acoes-cadastro button {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    #etapas-cadastro {
+        gap: 6px;
+    }
+
+    #etapas-cadastro span {
+        width: 32px;
+        height: 32px;
+        font-size: 11px;
+    }
+
+    .titulo-secao h2 {
+        font-size: 16px;
+    }
+
+}

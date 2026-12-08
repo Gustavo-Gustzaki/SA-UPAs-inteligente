@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPA-IA | SUS Inteligente</title>
+    <link rel="stylesheet" href="index.css">
+    <script src="index.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <div id="header-boas-vindas">
+            <p id="header-subtitulo">PORTAL DE SAÚDE DIGITAL</p>
+            <h1>Bem-vindo ao SUS Inteligente!</h1>
+            <p>A tecnologia trabalhando pela sua saúde.</p>
+        </div>
+
+        <div id="header-usuario">
+            <div id="header-identificacao">
+                <h2 id="nome-usuario">Nome usuário</h2>
+                <h4>CPF:</h4>
+                <input id="header-CPF" type="text" placeholder="000.000.000-00">
+            </div>
+
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfjtGvdcDXhvvVWgjNWR7G-bfWseWvP9y0RN5_wyg1rg&s=10" alt="Ícone de perfil">
+        </div>
+    </header>
+
+    <main>
+
+        <section id="painel-apresentacao">
+            <div>
+                <span id="painel-tag">✦ TECNOLOGIA E SAÚDE</span>
+                <h2>Sua saúde em primeiro lugar.</h2>
+                <p>
+                    Acesse serviços, acompanhe seus atendimentos e
+                    encontre informações de saúde em um só lugar.
+                </p>
+            </div>
+
+            <div id="painel-icone">
+                <span>✚</span>
+                <p>SUS IA</p>
+            </div>
+        </section>
+
+        <section id="servicos">
+
+            <div id="servicos-titulo">
+                <div>
+                    <h2>Central de serviços</h2>
+                    <p>O que você deseja acessar hoje?</p>
+                </div>
+                <span id="servicos-status">● Sistema de saúde</span>
+            </div>
+
+            <div id="servicos-grid">
+
+                <button id="main-button-1" class="card-servico">
+                    <span class="card-icone">🪪</span>
+                    <strong>Cadastro clientes</strong>
+                    <small>Novos pacientes</small>
+                    <span class="card-seta">→</span>
+                </button>
+
+                <button id="main-button-2" class="card-servico">
+                    <span class="card-icone">👤</span>
+                    <strong>Cadastro médico</strong>
+                    <small>Médicos disponiveis</small>
+                    <span class="card-seta">→</span>
+                </button>
+
+                <button id="main-button-3" class="card-servico">
+                    <span class="card-icone">📋</span>
+                    <strong>triagem</strong>
+                    <small>Deslocação do cliente</small>
+                    <span class="card-seta">→</span>
+                </button>
+
+                <button id="main-button-4" class="card-servico">
+                    <span class="card-icone">👥</span>
+                    <strong>Todos os cliente</strong>
+                    <small>Veja todos os clientes cadastrados</small>
+                    <span class="card-seta">→</span>
+                </button>
+
+                <button id="main-button-5" class="card-servico">
+                    <span class="card-icone">🧑‍⚕️</span>
+                    <strong>Todos os Médicos</strong>
+                    <small>Veja todos os médicos cadastrados</small>
+                    <span class="card-seta">→</span>
+                </button>
+
+                <button id="main-button-6" class="card-servico">
+                    <span class="card-icone">🏥</span>
+                    <strong>Todas as triagens</strong>
+                    <small>Veja todas as triagens feitas</small>
+                    <span class="card-seta">→</span>
+                </button>
+
+        <section id="painel-ia">
+            <div id="ia-icone">✦</div>
+
+            <div id="ia-texto">
+                <h2>Inteligência Artificial integrada</h2>
+                <p>
+                    Nosso sistema utiliza inteligência artificial
+                    para auxiliar na organização das informações
+                    e facilitar o acesso aos serviços de saúde.
+                </p>
+            </div>
+
+            <span id="ia-status">TECNOLOGIA IA</span>
+        </section>
+
+        <section id="informacoes">
+            <h2>Informações importantes</h2>
+
+            <div id="informacoes-grid">
+                <div class="info-card">
+                    <span>👨‍⚕️</span>
+                    <h3>Cadastro de Médicos</h3>
+                    <p>Cadastre médicos, atualize informações profissionais e organize os profissionais disponíveis para atendimento.</p>
+                </div>
+                
+                <div class="info-card">
+                    <span>📝</span>
+                    <h3>Cadastro de Pacientes</h3>
+                    <p>Registre novos pacientes, mantenha seus dados atualizados e facilite o acesso aos serviços de saúde.</p>
+                </div>
+                
+                <div class="info-card">
+                    <span>🩺</span>
+                    <h3>Triagem de Pacientes</h3>
+                    <p>Realize a classificação de risco dos pacientes, registre a prioridade de atendimento e acompanhe o tempo de espera.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <aside id="barra-lateral">
+
+    <div class="barra-topo">
+        <div id="logo">✚</div>
+
+        <div>
+            <h2 id="barra-h2">SUS <span>INTELIGENTE</span></h2>
+            <p class="barra-subtitulo">Saúde conectada</p>
+        </div>
+    </div>
+
+    <div class="barra-divisor"></div>
+
+    <p class="barra-titulo">MENU PRINCIPAL</p>
+
+    <nav class="barra-menu" aria-label="Menu principal">
+
+        <a href="../tela-inicial/index.html" class="barra-botao ativo">
+            <span class="barra-icone">🏠</span>
+            <span>Início</span>
+        </a>
+
+        <a href="../cadastro-clientes/cadastro-cliente.html" class="barra-botao">
+            <span class="barra-icone">🪪</span>
+            <span>Cadastrar Clientes</span>
+        </a>
+
+        <a href="../cadastro-medicos/cadastro-medicos.html" class="barra-botao">
+            <span class="barra-icone">👤</span>
+            <span>Cadastrar médico</span>
+        </a>
+        <a href="../definir-periculosidade/definir-periculosidade.html" class="barra-botao">
+            <span class="barra-icone">📋</span>
+            <span>triagem</span>
+        </a>
+        <a href="../todos-clientes/todos-clientes.html" class="barra-botao">
+            <span class="barra-icone">👥</span>
+            <span>Todos os Clientes</span>
+        </a>
+        <a href="../todos-medicos/todos-medicos.html" class="barra-botao">
+            <span class="barra-icone">🧑‍⚕️</span>
+            <span>Todos os Médicos</span>
+        </a>
+
+        <a href="../todas-triagens/todas-triagens.html" class="barra-botao">
+                <span class="barra-icone">🏥</span>
+                <span>Todos as triagens</span>
+            </a>
+            
+         <a href="../login/Login.html" class="barra-botao">
+            <span class="barra-icone">🔙</span>
+            <span>Sair</span>
+        </a>
+
+    </nav>
+
+    <div class="barra-rodape">
+
+        <div class="rodape-status"></div>
+
+        <div>
+            <strong>Sistema ativo</strong>
+            <small>Assistente SUS Inteligente</small>
+        </div>
+
+    </div>
+
+</aside>
+
+    <footer>
+        <p>&copy; 2026 SUS IA Inteligente - UPA-IA. Todos os direitos reservados.</p>
+        <span>Saúde, tecnologia e inovação.</span>
+    </footer>
+
+</body>
+</html>

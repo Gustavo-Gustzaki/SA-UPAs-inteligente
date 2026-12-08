@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Clientes | SUS Inteligente</title>
+
+    <link rel="stylesheet" href="cadastro-cliente.css">
+    <script src="cadastro-cliente.js" defer></script>
+</head>
+
+<body>
+
+    <aside id="barra-lateral">
+
+        <div class="barra-topo">
+            <div id="logo">✚</div>
+
+            <div>
+                <h2 id="barra-h2">SUS <span>INTELIGENTE</span></h2>
+                <p class="barra-subtitulo">Saúde conectada</p>
+            </div>
+        </div>
+
+        <div class="barra-divisor"></div>
+
+        <p class="barra-titulo">MENU PRINCIPAL</p>
+
+        <nav class="barra-menu" aria-label="Menu principal">
+
+            <a href="../tela-inicial/index.html" class="barra-botao ativo">
+                <span class="barra-icone">🏠</span>
+                <span>Início</span>
+            </a>
+    
+            <a href="../cadastro-clientes/cadastro-cliente.html" class="barra-botao">
+                <span class="barra-icone">🪪</span>
+                <span>Cadastrar Clientes</span>
+            </a>
+    
+            <a href="../cadastro-medicos/cadastro-medicos.html" class="barra-botao">
+                <span class="barra-icone">👤</span>
+                <span>Cadastrar médico</span>
+            </a>
+            <a href="../definir-periculosidade/definir-periculosidade.html" class="barra-botao">
+                <span class="barra-icone">📋</span>
+                <span>triagem</span>
+            </a>
+            <a href="../todos-clientes/todos-clientes.html" class="barra-botao">
+                <span class="barra-icone">👥</span>
+                <span>Todos os Clientes</span>
+            </a>
+            <a href="../todos-medicos/todos-medicos.html" class="barra-botao">
+                <span class="barra-icone">🧑‍⚕️</span>
+                <span>Todos os Médicos</span>
+            </a>
+
+            <a href="../todas-triagens/todas-triagens.html" class="barra-botao">
+                <span class="barra-icone">🏥</span>
+                <span>Todos as triagens</span>
+            </a>
+            
+             <a href="../login/Login.html" class="barra-botao">
+                <span class="barra-icone">🔙</span>
+                <span>Sair</span>
+            </a>
+        </nav>
+
+        <div class="barra-rodape">
+
+            <div class="rodape-status"></div>
+
+            <div>
+                <strong>Sistema ativo</strong>
+                <small>Assistente SUS Inteligente</small>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <main id="conteudo-cadastro">
+
+        <!-- CABEÇALHO -->
+
+        <header id="cabecalho-cadastro">
+
+            <div>
+                <span class="substitui">ATENDIMENTO DIGITAL</span>
+
+                <h1>CADASTRO DE CLIENTES</h1>
+
+                <p>Preencha as informações abaixo para cadastrar um novo cliente.</p>
+            </div>
+
+            <div id="etapas-cadastro">
+                <span>01</span>
+                <span>02</span>
+                <span>03</span>
+                <span>04</span>
+            </div>
+
+        </header>
+
+
+        <form id="formulario-cliente">
+
+            <!-- DADOS PESSOAIS -->
+
+            <section class="card-cadastro">
+
+                <div class="titulo-secao">
+
+                    <span class="numero-secao">01</span>
+
+                    <div>
+                        <h2>Dados pessoais</h2>
+                        <p>Informe os dados de identificação do cliente.</p>
+                    </div>
+
+                </div>
+
+                <div class="grade-cadastro">
+
+                    <div class="campo-cadastro campo-largo">
+                        <label for="nome">Nome completo</label>
+                        <input type="text" id="nome" name="nome"
+                            placeholder="Digite o nome completo">
+                    </div>
+
+                    <div class="campo-cadastro">
+                        <label for="sobrenome">Sobrenome</label>
+                        <input type="text" id="sobrenome" name="sobrenome"
+                            placeholder="Digite o sobrenome">
+                    </div>
+
+                    <div class="campo-cadastro">
+                        <label for="idade">Idade</label>
+                        <input type="number" id="idade" name="idade"
+                            placeholder="Digite a idade">
+                    </div>
+
+                    <div class="campo-cadastro">
+                        <label for="cpf">CPF</label>
+                        <input type="text" id="cpf" name="cpf"
+                            placeholder="000.000.000-00"
+                            maxlength="14">
+                    </div>
+
+                    <div class="campo-cadastro">
+                        <label for="telefone">Telefone</label>
+                        <input type="tel" id="telefone" name="telefone"
+                            placeholder="(00) 00000-0000">
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ENDEREÇO E CONTATO -->
+
+            <section class="card-cadastro">
+
+                <div class="titulo-secao">
+
+                    <span class="numero-secao">02</span>
+
+                    <div>
+                        <h2>Endereço e localização</h2>
+                        <p>Informe os dados de localização do cliente.</p>
+                    </div>
+
+                </div>
+
+                <div class="grade-cadastro">
+
+                    <div class="campo-cadastro">
+                        <label for="cep">CEP</label>
+                        <input type="text" id="cep" name="cep"
+                            placeholder="00000-000"
+                            maxlength="9">
+                    </div>
+
+                    <div class="campo-cadastro campo-largo">
+                        <label for="rua">Rua / Avenida</label>
+                        <input type="text" id="rua" name="rua"
+                            placeholder="Digite o nome da rua">
+                    </div>
+
+                    <div class="campo-cadastro">
+                        <label for="numero">Número</label>
+                        <input type="text" id="numero" name="numero"
+                            placeholder="Número da residência">
+                    </div>
+
+                    <div class="campo-cadastro">
+                        <label for="bairro">Bairro</label>
+                        <input type="text" id="bairro" name="bairro"
+                            placeholder="Digite o bairro">
+                    </div>
+
+                    <div class="campo-cadastro">
+                        <label for="cidade">Cidade</label>
+                        <input type="text" id="cidade" name="cidade"
+                            placeholder="Digite a cidade">
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- INFORMAÇÕES COMPLEMENTARES -->
+
+            <section class="card-cadastro">
+
+                <div class="titulo-secao">
+
+                    <span class="numero-secao">03</span>
+
+                    <div>
+                        <h2>Informações complementares</h2>
+                        <p>Adicione outras informações importantes.</p>
+                    </div>
+
+                </div>
+
+                <div class="campo-cadastro">
+
+                    <label for="observacoes">Observações gerais</label>
+
+                    <textarea id="observacoes" name="observacoes"
+                        placeholder="Digite informações adicionais sobre o cliente..."></textarea>
+
+                </div>
+
+            </section>
+
+
+            <!-- CONFIRMAÇÃO -->
+
+            <section class="card-cadastro">
+
+                <div class="titulo-secao">
+
+                    <span class="numero-secao">04</span>
+
+                    <div>
+                        <h2>Finalizar cadastro</h2>
+                        <p>Confira as informações antes de concluir.</p>
+                    </div>
+
+                </div>
+
+                <div class="aviso-cadastro">
+
+                    <span>🔒</span>
+
+                    <p>
+                        As informações cadastradas devem ser mantidas em segurança
+                        e utilizadas somente para finalidades autorizadas.
+                    </p>
+
+                </div>
+
+                <div class="acoes-cadastro">
+
+                    <button type="reset" class="btn-cancelar">
+                        Limpar informações
+                    </button>
+
+                    <button type="submit" class="btn-salvar">
+                        + Cadastrar cliente
+                    </button>
+
+                </div>
+
+            </section>
+
+        </form>
+
+    </main>
+
+</body>
+</html>

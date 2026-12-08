@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Todos os Médicos | SUS Inteligente</title>
+
+    <link rel="stylesheet" href="todos-medicos.css">
+    <script src="todos-medicos.js" defer></script>
+</head>
+
+<body>
+
+    <!-- ======================================================
+         BARRA LATERAL
+         MANTIDA NO PADRÃO ORIGINAL
+    ======================================================= -->
+
+    <aside id="barra-lateral">
+
+        <div class="barra-topo">
+
+            <div id="logo">✚</div>
+
+            <div>
+                <h2 id="barra-h2">SUS <span>INTELIGENTE</span></h2>
+                <p class="barra-subtitulo">Saúde conectada</p>
+            </div>
+
+        </div>
+
+        <div class="barra-divisor"></div>
+
+        <p class="barra-titulo">MENU PRINCIPAL</p>
+
+        <nav class="barra-menu" aria-label="Menu principal">
+
+            <a href="../tela-inicial/index.html" class="barra-botao ativo">
+                <span class="barra-icone">🏠</span>
+                <span>Início</span>
+            </a>
+    
+            <a href="../cadastro-clientes/cadastro-cliente.html" class="barra-botao">
+                <span class="barra-icone">🪪</span>
+                <span>Cadastrar Clientes</span>
+            </a>
+    
+            <a href="../cadastro-medicos/cadastro-medicos.html" class="barra-botao">
+                <span class="barra-icone">👤</span>
+                <span>Cadastrar médico</span>
+            </a>
+            <a href="../definir-periculosidade/definir-periculosidade.html" class="barra-botao">
+                <span class="barra-icone">📋</span>
+                <span>triagem</span>
+            </a>
+            <a href="../todos-clientes/todos-clientes.html" class="barra-botao">
+                <span class="barra-icone">👥</span>
+                <span>Todos os Clientes</span>
+            </a>
+            <a href="../todos-medicos/todos-medicos.html" class="barra-botao">
+                <span class="barra-icone">🧑‍⚕️</span>
+                <span>Todos os Médicos</span>
+            </a>
+
+            <a href="../todas-triagens/todas-triagens.html" class="barra-botao">
+                <span class="barra-icone">🏥</span>
+                <span>Todos as triagens</span>
+            </a>
+            
+             <a href="../login/Login.html" class="barra-botao">
+                <span class="barra-icone">🔙</span>
+                <span>Sair</span>
+            </a>
+
+        </nav>
+
+        <div class="barra-rodape">
+
+            <div class="rodape-status"></div>
+
+            <div>
+                <strong>Sistema ativo</strong>
+                <small>Assistente SUS Inteligente</small>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ======================================================
+         CABEÇALHO
+    ======================================================= -->
+
+    <header id="cabecalho">
+
+        <div id="cabecalho-texto">
+
+            <p id="cabecalho-subtitulo">GERENCIAMENTO DE PROFISSIONAIS</p>
+
+            <h1>Todos os Médicos</h1>
+
+            <p>Consulte e gerencie os profissionais cadastrados no sistema.</p>
+
+        </div>
+
+        <div id="cabecalho-identificacao">
+
+            <div class="identificacao-icone">👩‍💼</div>
+
+            <div>
+                <strong>Recepcionista</strong>
+                <small>Área administrativa</small>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ======================================================
+         CONTEÚDO PRINCIPAL
+    ======================================================= -->
+
+    <main id="principal">
+
+        <!-- APRESENTAÇÃO -->
+
+        <section id="painel-apresentacao">
+
+            <div>
+
+                <span id="painel-tag">EQUIPE MÉDICA</span>
+
+                <h2>Gerenciamento de médicos</h2>
+
+                <p>
+                    Acompanhe os profissionais cadastrados, consulte suas
+                    especialidades e verifique em qual unidade cada médico atua.
+                </p>
+
+            </div>
+
+            <div id="painel-icone">
+                <span>🩺</span>
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             INDICADORES
+        =================================================== -->
+
+        <section id="indicadores">
+
+            <div class="indicador-card">
+
+                <div class="indicador-icone azul">👨‍⚕️</div>
+
+                <div>
+                    <p>Total de médicos</p>
+                    <h2 id="total-medicos">0</h2>
+                    <small>Profissionais cadastrados</small>
+                </div>
+
+            </div>
+
+
+            <div class="indicador-card">
+
+                <div class="indicador-icone verde">🩺</div>
+
+                <div>
+                    <p>Especialidades</p>
+                    <h2 id="total-especialidades">0</h2>
+                    <small>Áreas de atuação registradas</small>
+                </div>
+
+            </div>
+
+
+            <div class="indicador-card">
+
+                <div class="indicador-icone laranja">🏥</div>
+
+                <div>
+                    <p>Unidades atendidas</p>
+                    <h2 id="total-unidades">0</h2>
+                    <small>Unidades com profissionais cadastrados</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             LISTA DE MÉDICOS
+        =================================================== -->
+
+        <section id="medicos">
+
+            <div id="medicos-titulo">
+
+                <div>
+                    <h2>Profissionais cadastrados</h2>
+                    <p>Consulte os dados dos médicos registrados no sistema.</p>
+                </div>
+
+                <span id="status-medicos">● Sistema atualizado</span>
+
+            </div>
+
+
+            <!-- PESQUISA E FILTRO -->
+
+            <div id="filtros">
+
+                <div class="campo-pesquisa">
+
+                    <span>🔎</span>
+
+                    <input
+                        type="text"
+                        id="pesquisa-medico"
+                        placeholder="Pesquisar por nome ou CRM..."
+                        autocomplete="off"
+                    >
+
+                </div>
+
+
+                <select id="filtro-especialidade">
+
+                    <option value="">Todas as especialidades</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- TABELA -->
+
+            <div id="tabela-container">
+
+                <table id="tabela-medicos">
+
+                    <thead>
+
+                        <tr>
+                            <th>MÉDICO</th>
+                            <th>CRM</th>
+                            <th>ESPECIALIDADE</th>
+                            <th>UNIDADE</th>
+                            <th>CIDADE</th>
+                            <th>AÇÕES</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="lista-medicos">
+
+                        <!-- PREENCHIDO PELO JAVASCRIPT -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- MENSAGEM VAZIA -->
+
+            <div id="mensagem-vazia">
+
+                <span>🩺</span>
+
+                <h3>Nenhum médico encontrado</h3>
+
+                <p>
+                    Não existem médicos cadastrados ou nenhum resultado
+                    corresponde à sua pesquisa.
+                </p>
+
+            </div>
+
+
+            <!-- RODAPÉ DA TABELA -->
+
+            <div id="rodape-tabela">
+
+                <span id="quantidade-exibida">
+                    Exibindo 0 médicos
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             INFORMAÇÃO
+        =================================================== -->
+
+        <section id="informacoes">
+
+            <div id="informacoes-cabecalho">
+
+                <h2>Informações do gerenciamento</h2>
+
+                <p>Recursos disponíveis para a recepção.</p>
+
+            </div>
+
+            <div id="informacoes-grid">
+
+                <div class="info-card">
+
+                    <span>👨‍⚕️</span>
+
+                    <h3>Equipe médica</h3>
+
+                    <p>
+                        Consulte os profissionais registrados e seus dados
+                        de identificação.
+                    </p>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <span>🏥</span>
+
+                    <h3>Unidades de atendimento</h3>
+
+                    <p>
+                        Confira em quais unidades os médicos estão cadastrados.
+                    </p>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <span>📋</span>
+
+                    <h3>Organização</h3>
+
+                    <p>
+                        Utilize os filtros para localizar profissionais
+                        por especialidade.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ======================================================
+         MODAL DE VISUALIZAÇÃO
+    ======================================================= -->
+
+    <div class="modal" id="modal-medico">
+
+        <div class="modal-conteudo">
+
+            <div class="modal-cabecalho">
+
+                <div>
+
+                    <span>INFORMAÇÕES PROFISSIONAIS</span>
+
+                    <h2>Dados do médico</h2>
+
+                </div>
+
+                <button type="button" id="fechar-modal" aria-label="Fechar">
+                    &times;
+                </button>
+
+            </div>
+
+
+            <div id="dados-medico">
+
+                <!-- PREENCHIDO PELO JAVASCRIPT -->
+
+            </div>
+
+
+            <div class="modal-rodape">
+
+                <button type="button" id="botao-excluir-modal">
+                    Excluir médico
+                </button>
+
+                <button type="button" id="botao-fechar">
+                    Fechar
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ======================================================
+         RODAPÉ
+    ======================================================= -->
+
+    <footer>
+
+        <p>© 2026 <span>SUS Inteligente</span> — Sistema de Gestão em Saúde.</p>
+
+        <p>Gerenciamento de profissionais.</p>
+
+    </footer>
+
+</body>
+</html>

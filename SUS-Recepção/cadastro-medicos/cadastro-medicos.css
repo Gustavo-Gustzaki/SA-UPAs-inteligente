@@ -1,0 +1,613 @@
+
+/* ==========================================================
+   CONFIGURAÇÕES GERAIS
+========================================================== */
+
+:root {
+    --azul-escuro: #071936;
+    --azul: #0056D2;
+    --azul-claro: #3288F5;
+    --fundo: #F1F4F9;
+    --branco: #FFFFFF;
+    --texto: #17243A;
+    --texto-2: #263B5A;
+    --muted: #6B7A90;
+    --borda: #DCE3ED;
+    --sombra: 0 3px 15px rgba(20, 45, 80, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--fundo);
+    color: var(--texto);
+    min-height: 100vh;
+}
+
+
+/* ==========================================================
+   BARRA LATERAL
+========================================================== */
+
+#barra-lateral {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100vh;
+    padding: 28px 20px;
+    background: linear-gradient(180deg, #071936 0%, #0a2854 100%);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 0 18px rgba(7, 25, 54, 0.10);
+}
+
+.barra-topo {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 0 8px;
+    margin-bottom: 28px;
+    color: white;
+}
+
+#logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #0056D2;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+#barra-h2 {
+    font-size: 15px;
+    letter-spacing: 0.5px;
+}
+
+#barra-h2 span {
+    color: #70aaff;
+}
+
+.barra-subtitulo {
+    color: #a9bad3;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.barra-divisor {
+    height: 1px;
+    background: rgba(255,255,255,0.13);
+    margin-bottom: 28px;
+}
+
+.barra-titulo {
+    color: #8298b8;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.4px;
+    padding: 0 10px;
+    margin-bottom: 12px;
+}
+
+.barra-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.barra-botao {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    padding: 13px 12px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: #c6d3e6;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.barra-botao:hover {
+    background: rgba(255,255,255,0.09);
+    color: white;
+}
+
+.barra-botao.ativo {
+    background: rgba(61, 132, 231, 0.22);
+    border-color: rgba(112, 170, 255, 0.2);
+    color: white;
+}
+
+.barra-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    font-size: 20px;
+}
+
+.barra-menu a {
+    text-decoration: none;
+}
+
+.barra-menu a:visited {
+    color: #c3d3e5;
+}
+
+.barra-menu a.ativo {
+    color: #ffffff;
+}
+
+.barra-menu a:hover {
+    color: #ffffff;
+}
+
+.barra-rodape {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.07);
+    color: white;
+}
+
+.barra-rodape strong {
+    display: block;
+    font-size: 12px;
+}
+
+.barra-rodape small {
+    display: block;
+    margin-top: 3px;
+    font-size: 10px;
+    color: #a9bad3;
+}
+
+.rodape-status {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #21bd78;
+}
+
+/* ==========================================================
+   CONTEÚDO PRINCIPAL
+========================================================== */
+
+#conteudo-cadastro {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    padding: 35px 45px;
+    max-width: 1600px;
+    margin-right: auto;
+}
+
+
+/* ==========================================================
+   CABEÇALHO
+========================================================== */
+
+#cabecalho-cadastro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.substitui {
+    display: inline-block;
+    color: var(--azul);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+#cabecalho-cadastro h1 {
+    font-size: 27px;
+    color: var(--azul-escuro);
+    margin-bottom: 9px;
+}
+
+#cabecalho-cadastro p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+#etapas-cadastro {
+    display: flex;
+    gap: 8px;
+}
+
+#etapas-cadastro span {
+    width: 35px;
+    height: 35px;
+    border-radius: 9px;
+    background: white;
+    border: 1px solid var(--borda);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+#etapas-cadastro span:first-child {
+    background: var(--azul);
+    color: white;
+    border-color: var(--azul);
+}
+
+
+/* ==========================================================
+   CARTÕES
+========================================================== */
+
+.card-cadastro {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 22px;
+    box-shadow: var(--sombra);
+    transition: 0.25s;
+}
+
+.card-cadastro:hover {
+    box-shadow: 0 6px 22px rgba(20, 45, 80, 0.11);
+}
+
+
+/* ==========================================================
+   TÍTULO DAS SEÇÕES
+========================================================== */
+
+.titulo-secao {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 25px;
+}
+
+.numero-secao {
+    min-width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #EAF2FF;
+    color: var(--azul);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.titulo-secao h2 {
+    color: var(--azul-escuro);
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.titulo-secao p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* ==========================================================
+   GRADE DOS CAMPOS
+========================================================== */
+
+.grade-cadastro {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.campo-largo {
+    grid-column: span 2;
+}
+
+.campo-cadastro {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.campo-cadastro label {
+    font-size: 12px;
+    color: var(--texto-2);
+    font-weight: bold;
+}
+
+
+/* ==========================================================
+   INPUTS, SELECTS E TEXTAREA
+========================================================== */
+
+.campo-cadastro input,
+.campo-cadastro select,
+.campo-cadastro textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    outline: none;
+    background: #FBFCFE;
+    color: var(--texto);
+    font-family: inherit;
+    font-size: 13px;
+    transition: 0.25s;
+}
+
+.campo-cadastro input::placeholder,
+.campo-cadastro textarea::placeholder {
+    color: #A3ADBC;
+}
+
+.campo-cadastro input:focus,
+.campo-cadastro select:focus,
+.campo-cadastro textarea:focus {
+    border-color: var(--azul);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(0, 86, 210, 0.09);
+}
+
+.campo-cadastro textarea {
+    min-height: 115px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+
+/* ==========================================================
+   AVISO DE SEGURANÇA
+========================================================== */
+
+.aviso-cadastro {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #F0F6FF;
+    border: 1px solid #D8E7FF;
+    padding: 15px;
+    border-radius: 9px;
+    margin-top: 22px;
+}
+
+.aviso-cadastro span {
+    font-size: 19px;
+}
+
+.aviso-cadastro p {
+    color: #45617F;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* ==========================================================
+   BOTÕES
+========================================================== */
+
+.acoes-cadastro {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.btn-cancelar,
+.btn-salvar {
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.btn-cancelar {
+    background: white;
+    border: 1px solid var(--borda);
+    color: var(--texto-2);
+}
+
+.btn-cancelar:hover {
+    background: #E9EDF3;
+    color: #000;
+}
+
+.btn-salvar {
+    background: linear-gradient(110deg, #0865DC, #3288F5);
+    border: none;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 86, 210, 0.2);
+}
+
+.btn-salvar:hover {
+    background: linear-gradient(110deg, #071936, #000000);
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================================
+   LISTA DE MÉDICOS
+========================================================== */
+
+#contador-medicos {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+#lista-medicos {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.item-medico {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    background: #FBFCFE;
+    transition: 0.25s;
+}
+
+.item-medico:hover {
+    border-color: #A8C8F5;
+    background: #F5F9FF;
+}
+
+.informacoes-medico {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.informacoes-medico h3 {
+    color: var(--azul-escuro);
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.informacoes-medico p {
+    color: var(--muted);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.btn-excluir-medico {
+    flex-shrink: 0;
+    background: #FFF1F1;
+    color: #D12D2D;
+    border: 1px solid #FFD6D6;
+    padding: 10px 15px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.btn-excluir-medico:hover {
+    background: #D92D2D;
+    color: white;
+    border-color: #D92D2D;
+}
+
+
+/* ==========================================================
+   RESPONSIVIDADE
+========================================================== */
+
+@media (max-width: 1000px) {
+
+    #conteudo-cadastro {
+        padding: 30px 25px;
+    }
+
+    #cabecalho-cadastro h1 {
+        font-size: 23px;
+    }
+
+}
+
+@media (max-width: 750px) {
+
+    #barra-lateral {
+        width: 200px;
+        padding: 20px 12px;
+    }
+
+    #conteudo-cadastro {
+        margin-left: 200px;
+        width: calc(100% - 200px);
+        padding: 25px 18px;
+    }
+
+    .grade-cadastro {
+        grid-template-columns: 1fr;
+    }
+
+    .campo-largo {
+        grid-column: span 1;
+    }
+
+    #cabecalho-cadastro {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+@media (max-width: 520px) {
+
+    #barra-lateral {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .barra-rodape {
+        margin-top: 25px;
+    }
+
+    #conteudo-cadastro {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px 14px;
+    }
+
+    .card-cadastro {
+        padding: 18px;
+    }
+
+    .acoes-cadastro {
+        flex-direction: column;
+    }
+
+    .btn-cancelar,
+    .btn-salvar {
+        width: 100%;
+    }
+
+    .item-medico {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .btn-excluir-medico {
+        width: 100%;
+    }
+
+}
